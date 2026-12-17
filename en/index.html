@@ -28,11 +28,8 @@
   .or{color:var(--or)}
 
   /* En-tête */
-  header{padding:28px 0 8px}
-  .top{display:flex;align-items:center;gap:14px}
-  .top img{width:48px;height:48px;border-radius:12px}
-  .top .who{font-weight:800;font-size:18px}
-  .top .role{color:var(--mute);font-size:13px}
+  header{padding:22px 0 0}
+  .top{display:flex;align-items:center}
   .lang{margin-left:auto;display:flex;border:1.5px solid #3A3E47;border-radius:20px;overflow:hidden;font-size:13px;font-weight:800}
   .lang a,.lang span{padding:6px 12px;text-decoration:none;color:var(--mute)}
   .lang span{background:#2A2D33;color:var(--txt)}
@@ -48,6 +45,21 @@
   .btn-or{background:var(--or);color:var(--bg)}
   .btn-ghost{border:1.5px solid #3A3E47;color:var(--txt)}
   .btn-ghost:hover{background:#1D2027}
+
+  /* Signature : Denis Simon + onlyondrums */
+  .sig{display:flex;align-items:center;gap:22px;margin-top:34px;padding:22px 26px;background:#1A1D22;border:1.5px solid #2A2D33;border-radius:18px;max-width:620px}
+  .sig img{width:76px;height:76px;flex:none}
+  .sig .who{font-weight:900;font-size:clamp(24px,3.4vw,30px);letter-spacing:-.3px;line-height:1.1}
+  .sig .role{color:var(--mute);font-size:15px;margin-top:4px}
+  .sig .sep{width:1.5px;align-self:stretch;background:#3A3E47}
+  .sig .brand{color:var(--or);font-weight:800;font-size:14px;letter-spacing:4px;line-height:1.5}
+  .sig .brand small{display:block;color:var(--soft);font-size:15px;letter-spacing:0;font-weight:700}
+  @media (max-width:560px){
+    .sig{flex-wrap:wrap;gap:14px 18px;padding:18px 20px}
+    .sig img{width:60px;height:60px}
+    .sig .sep{display:none}
+    .sig .brand{flex-basis:100%;border-top:1.5px solid #2A2D33;padding-top:12px}
+  }
 
   /* Sections */
   section{padding:30px 0}
@@ -114,23 +126,26 @@
 <div class="wrap">
   <header>
     <div class="top">
-      <img src="../img/logo-D.png" alt="" />
-      <div>
-        <div class="who">Denis Simon</div>
-        <div class="role">Drummer · Drum teacher</div>
-      </div>
       <nav class="lang" aria-label="Language"><a href="../" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">FR</a><span aria-current="true">EN</span></nav>
     </div>
   </header>
 
   <div class="hero">
-    <div class="kicker">ONLY ON DRUMS</div>
     <h1>DrumS<span class="or">évolution</span></h1>
     <p class="lead">My apps for drummers, my method as an e-book and my lessons: everything you need to improve behind the kit, in one place.</p>
     <div class="cta">
       <a class="btn btn-or" href="#applis">The apps</a>
       <a class="btn btn-ghost" href="#ebook">The e-book</a>
-      <a class="btn btn-ghost" href="https://www.denissimon.com/en">denissimon.com ↗</a>
+      <a class="btn btn-ghost" href="https://www.denissimon.com/en" target="_blank" rel="noopener">denissimon.com ↗</a>
+    </div>
+    <div class="sig">
+      <img src="../img/logo-D.png" alt="Logo Denis Simon" />
+      <div>
+        <div class="who">Denis Simon</div>
+        <div class="role">Drummer · Drum teacher</div>
+      </div>
+      <div class="sep" aria-hidden="true"></div>
+      <div class="brand">ONLY ON DRUMS<small>onlyondrums.fr</small></div>
     </div>
   </div>
 
@@ -245,7 +260,7 @@
         </ul>
         <div class="price">17 €</div>
         <div class="cta" style="margin-top:16px">
-          <a class="btn btn-or" href="https://www.denissimon.com/en/product-page/graphic-notes">Get the e-book</a>
+          <a class="btn btn-or" href="https://www.denissimon.com/en/product-page/graphic-notes" target="_blank" rel="noopener">Get the e-book</a>
         </div>
       </div>
     </div>
@@ -258,7 +273,7 @@
         <h2>Lessons, sheet music and videos</h2>
         <p class="sub">Everything else is on my website: the school, the methods, the shop, the videos.</p>
       </div>
-      <a class="btn btn-or" href="https://www.denissimon.com/en">Open denissimon.com ↗</a>
+      <a class="btn btn-or" href="https://www.denissimon.com/en" target="_blank" rel="noopener">Open denissimon.com ↗</a>
     </div>
   </section>
 
