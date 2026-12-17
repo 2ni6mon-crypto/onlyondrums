@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Only On Drums · Denis Simon, drummer and drum teacher</title>
+<meta name="description" content="The DrumSévolution apps for drummers (iPhone, iPad, Android), the DrumSévolution e-book and the website of Denis Simon, drummer and drum teacher." />
+<meta name="theme-color" content="#121417" />
+<link rel="icon" href="../img/logo-D.png" />
+<link rel="apple-touch-icon" href="../img/logo-D.png" />
+<meta property="og:title" content="Only On Drums · Denis Simon" />
+<meta property="og:description" content="The DrumSévolution apps for drummers, the e-book and the website of Denis Simon." />
+<meta property="og:image" content="https://onlyondrums.fr/img/ebook.png" />
+<link rel="alternate" hreflang="fr" href="https://onlyondrums.fr/" />
+<link rel="alternate" hreflang="en" href="https://onlyondrums.fr/en/" />
+<link rel="alternate" hreflang="x-default" href="https://onlyondrums.fr/" />
+<style>
+  :root{
+    --bg:#121417; --card:#1D2027; --line:#2A2D33; --txt:#FFFFFF; --soft:#D5D8DD; --mute:#A9ADB4;
+    --or:#F2A33A; --jeu:#9D8CFF; --ess:#C9CDD3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;line-height:1.45;
+       padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  a{color:inherit}
+  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .or{color:var(--or)}
+
+  /* En-tête */
+  header{padding:28px 0 8px}
+  .top{display:flex;align-items:center;gap:14px}
+  .top img{width:48px;height:48px;border-radius:12px}
+  .top .who{font-weight:800;font-size:18px}
+  .top .role{color:var(--mute);font-size:13px}
+  .lang{margin-left:auto;display:flex;border:1.5px solid #3A3E47;border-radius:20px;overflow:hidden;font-size:13px;font-weight:800}
+  .lang a,.lang span{padding:6px 12px;text-decoration:none;color:var(--mute)}
+  .lang span{background:#2A2D33;color:var(--txt)}
+  .lang a:hover{color:var(--txt)}
+
+  .hero{padding:44px 0 36px}
+  .kicker{color:var(--or);font-weight:800;font-size:13px;letter-spacing:4px}
+  h1{font-size:clamp(40px,8vw,72px);font-weight:900;letter-spacing:-1.5px;line-height:1.02;margin-top:8px}
+  .lead{color:var(--soft);font-size:clamp(17px,2.4vw,20px);max-width:620px;margin-top:14px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .btn{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:800;font-size:16px;padding:14px 24px;border-radius:40px;transition:transform .15s ease, background .15s ease}
+  .btn:hover{transform:translateY(-1px)}
+  .btn-or{background:var(--or);color:var(--bg)}
+  .btn-ghost{border:1.5px solid #3A3E47;color:var(--txt)}
+  .btn-ghost:hover{background:#1D2027}
+
+  /* Sections */
+  section{padding:30px 0}
+  h2{font-size:clamp(26px,4.4vw,36px);font-weight:900;letter-spacing:-.5px}
+  .sub{color:var(--mute);font-size:16px;margin-top:6px}
+
+  .fam{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
+  .pill{color:var(--bg);font-weight:900;font-size:12px;letter-spacing:2px;padding:5px 12px;border-radius:20px}
+  .fam .desc{color:var(--soft);font-size:15px}
+
+  .apps{display:grid;gap:12px}
+  .app{background:var(--card);border-radius:22px;padding:18px;display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;border-left:5px solid var(--c)}
+  .app .icon{width:72px;height:72px;border-radius:24%}
+  .app .name{font-size:22px;font-weight:900;letter-spacing:-.3px}
+  .app .tag{color:var(--mute);font-size:15px;margin-top:2px}
+  .app .pair{color:var(--or);font-weight:700;font-size:14px;margin-top:4px}
+  .stores{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .store{font-size:13px;font-weight:800;text-decoration:none;padding:8px 14px;border-radius:20px;background:#2A2D33;color:var(--txt);white-space:nowrap}
+  .store:hover{background:#363A42}
+  .store.off{background:transparent;border:1.5px dashed #3A3E47;color:var(--mute)}
+
+  .qrs{display:flex;gap:12px}
+  .qr{width:104px;text-align:center;text-decoration:none}
+  .qr span{display:block;color:var(--mute);font-size:11px;font-weight:800;letter-spacing:1px;margin-top:6px}
+  .qr .box{width:104px;height:104px;background:#fff;border-radius:12px;padding:8px}
+  .qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+  .qr .soon{border:1.5px dashed #3A3E47;background:transparent;color:var(--mute);font-size:13px;display:flex;align-items:center;justify-content:center}
+
+  /* E-book */
+  .book{background:var(--card);border-radius:26px;padding:28px;display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
+  .book img{width:100%;border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.45);background:#fff}
+  .book .price{font-size:28px;font-weight:900;margin-top:16px}
+  .book ul{list-style:none;margin-top:14px;color:var(--soft);font-size:16px}
+  .book li{padding:3px 0 3px 22px;position:relative}
+  .book li::before{content:"";position:absolute;left:4px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--or)}
+
+  /* Site */
+  .site{border:1.5px solid var(--line);border-radius:26px;padding:28px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  footer{border-top:1px solid var(--line);margin-top:30px;padding:24px 0 40px;color:var(--mute);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer nav{display:flex;gap:18px;flex-wrap:wrap}
+  footer a{text-decoration:none;color:var(--soft);font-weight:700}
+  footer a:hover{color:var(--or)}
+
+  /* Phone: store buttons are enough, QR codes hidden */
+  @media (max-width:700px){
+    .app{grid-template-columns:60px 1fr;padding:16px}
+    .app .icon{width:60px;height:60px}
+    .qrs{display:none}
+    .book{grid-template-columns:1fr;text-align:center;padding:24px}
+    .book img{max-width:200px;margin:0 auto}
+    .book ul{text-align:left;display:inline-block}
+    .book .cta{justify-content:center}
+  }
+  /* Desktop: QR codes are scanned with the phone */
+  @media (min-width:701px){
+    .hint{display:inline}
+  }
+  .hint{display:none}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <div class="top">
+      <img src="../img/logo-D.png" alt="" />
+      <div>
+        <div class="who">Denis Simon</div>
+        <div class="role">Drummer · Drum teacher</div>
+      </div>
+      <nav class="lang" aria-label="Language"><a href="../" hreflang="fr" lang="fr" onclick="try{localStorage.setItem('lang','fr')}catch(e){}">FR</a><span aria-current="true">EN</span></nav>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="kicker">ONLY ON DRUMS</div>
+    <h1>DrumS<span class="or">évolution</span></h1>
+    <p class="lead">My apps for drummers, my method as an e-book and my lessons: everything you need to improve behind the kit, in one place.</p>
+    <div class="cta">
+      <a class="btn btn-or" href="#applis">The apps</a>
+      <a class="btn btn-ghost" href="#ebook">The e-book</a>
+      <a class="btn btn-ghost" href="https://www.denissimon.com/en">denissimon.com ↗</a>
+    </div>
+  </div>
+
+  <!-- APPLIS -->
+  <section id="applis">
+    <h2>The DrumS<span class="or">évolution</span> apps</h2>
+    <p class="sub">On iPhone, iPad and Android. <span class="hint">Scan the QR code with your phone, or click your store.</span></p>
+
+    <div class="fam"><span class="pill" style="background:var(--ess)">THE ESSENTIAL</span><span class="desc">For every drummer</span></div>
+    <div class="apps">
+      <div class="app" style="--c:var(--ess)">
+        <img class="icon" src="../img/icon-metronome.png" alt="DrumSMetronome icon" />
+        <div>
+          <div class="name">DrumS<span class="or">Metronome</span></div>
+          <div class="tag">The drummer's metronome</div>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6813214317">App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.drumsevolution.metronome">Google Play</a>
+          </div>
+        </div>
+        <div class="qrs">
+          <a class="qr" href="https://apps.apple.com/app/id6813214317"><div class="box"><img src="../img/qr-ios-metronome.png" alt="QR code: DrumSMetronome on the App Store" /></div><span>APP STORE</span></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.metronome"><div class="box"><img src="../img/qr-android-metronome.png" alt="QR code: DrumSMetronome on Google Play" /></div><span>GOOGLE PLAY</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fam"><span class="pill" style="background:var(--jeu)">GAME MODE</span><span class="desc">Level up while having fun: stars, leagues and rankings</span></div>
+    <div class="apps">
+      <div class="app" style="--c:var(--jeu)">
+        <img class="icon" src="../img/icon-quest.png" alt="DrumSQuest icon" />
+        <div>
+          <div class="name">DrumS<span class="or">Quest</span></div>
+          <div class="tag">Rudiments as a game, with the Snare League</div>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6813213933">App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.drumsevolution.coach">Google Play</a>
+          </div>
+        </div>
+        <div class="qrs">
+          <a class="qr" href="https://apps.apple.com/app/id6813213933"><div class="box"><img src="../img/qr-ios-quest.png" alt="QR code: DrumSQuest on the App Store" /></div><span>APP STORE</span></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.coach"><div class="box"><img src="../img/qr-android-quest.png" alt="QR code: DrumSQuest on Google Play" /></div><span>GOOGLE PLAY</span></a>
+        </div>
+      </div>
+      <div class="app" style="--c:var(--jeu)">
+        <img class="icon" src="../img/icon-notes.png" alt="DrumSNotes icon" />
+        <div>
+          <div class="name">DrumS<span class="or">Notes</span></div>
+          <div class="tag">Rhythm reading as a game, with its league</div>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6816933922">App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.drumsevolution.notes">Google Play</a>
+          </div>
+        </div>
+        <div class="qrs">
+          <a class="qr" href="https://apps.apple.com/app/id6816933922"><div class="box"><img src="../img/qr-ios-notes.png" alt="QR code: DrumSNotes on the App Store" /></div><span>APP STORE</span></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.notes"><div class="box"><img src="../img/qr-android-notes.png" alt="QR code: DrumSNotes on Google Play" /></div><span>GOOGLE PLAY</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="fam"><span class="pill" style="background:var(--or)">PRO MODE</span><span class="desc">Practice tools for pro drummers and musicians</span></div>
+    <div class="apps">
+      <div class="app" style="--c:var(--or)">
+        <img class="icon" src="../img/icon-coach.png" alt="DrumSCoach icon" />
+        <div>
+          <div class="name">DrumS<span class="or">Coach</span></div>
+          <div class="tag">Rudiment routines for the practice pad</div>
+          <div class="pair">The pro counterpart of DrumSQuest</div>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6818956382">App Store</a>
+            <a class="store" href="https://play.google.com/store/apps/details?id=com.drumsevolution.rudiments">Google Play</a>
+          </div>
+        </div>
+        <div class="qrs">
+          <a class="qr" href="https://apps.apple.com/app/id6818956382"><div class="box"><img src="../img/qr-ios-coach.png" alt="QR code: DrumSCoach on the App Store" /></div><span>APP STORE</span></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.rudiments"><div class="box"><img src="../img/qr-android-coach.png" alt="QR code: DrumSCoach on Google Play" /></div><span>GOOGLE PLAY</span></a>
+        </div>
+      </div>
+      <div class="app" style="--c:var(--or)">
+        <img class="icon" src="../img/icon-accent.png" alt="DrumSAccent icon" />
+        <div>
+          <div class="name">DrumS<span class="or">Accent</span></div>
+          <div class="tag">Write your fills: reading, rudiments, sticking</div>
+          <div class="pair">The pro counterpart of DrumSNotes</div>
+          <div class="stores">
+            <a class="store" href="https://apps.apple.com/app/id6842424910">App Store</a>
+            <span class="store off">Android coming soon</span>
+          </div>
+        </div>
+        <div class="qrs">
+          <a class="qr" href="https://apps.apple.com/app/id6842424910"><div class="box"><img src="../img/qr-ios-accent.png" alt="QR code: DrumSAccent on the App Store" /></div><span>APP STORE</span></a>
+          <div class="qr"><div class="box soon">Soon</div><span>GOOGLE PLAY</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- E-BOOK -->
+  <section id="ebook">
+    <div class="book">
+      <img src="../img/ebook.png" alt="DrumSévolution e-book cover" />
+      <div>
+        <div class="kicker">THE METHOD</div>
+        <h2 style="margin-top:6px">The DrumS<span class="or">évolution</span> e-book</h2>
+        <ul>
+          <li>Over 80 pages, for every level</li>
+          <li>All the grooves, rudiments and tips you need to know</li>
+          <li>A fun design, so reading music is never scary again</li>
+          <li>An illustrated method for students and teachers</li>
+          <li>Written in French</li>
+        </ul>
+        <div class="price">17 €</div>
+        <div class="cta" style="margin-top:16px">
+          <a class="btn btn-or" href="https://www.denissimon.com/en/product-page/graphic-notes">Get the e-book</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITE -->
+  <section>
+    <div class="site">
+      <div>
+        <h2>Lessons, sheet music and videos</h2>
+        <p class="sub">Everything else is on my website: the school, the methods, the shop, the videos.</p>
+      </div>
+      <a class="btn btn-or" href="https://www.denissimon.com/en">Open denissimon.com ↗</a>
+    </div>
+  </section>
+
+  <footer>
+    <div><b style="color:#fff">Denis Simon</b> · drummer and drum teacher</div>
+    <nav>
+      <a href="https://www.youtube.com/@only.ondrums-denissimon">YouTube</a>
+      <a href="https://www.instagram.com/denissimonbatteur/">Instagram</a>
+      <a href="https://www.tiktok.com/@dendrums">TikTok</a>
+      <a href="https://www.facebook.com/2ni6mon/">Facebook</a>
+    </nav>
+  </footer>
+</div>
+
+</body>
+</html>

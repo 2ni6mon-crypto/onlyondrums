@@ -11,6 +11,14 @@
 <meta property="og:title" content="Only On Drums · Denis Simon" />
 <meta property="og:description" content="Les applis DrumSévolution pour batteurs, l'e-book et le site de Denis Simon." />
 <meta property="og:image" content="https://onlyondrums.fr/img/ebook.png" />
+<link rel="alternate" hreflang="fr" href="https://onlyondrums.fr/" />
+<link rel="alternate" hreflang="en" href="https://onlyondrums.fr/en/" />
+<link rel="alternate" hreflang="x-default" href="https://onlyondrums.fr/" />
+<script>
+  /* Première visite d'un navigateur non francophone : version anglaise.
+     Un choix fait avec le sélecteur FR / EN est gardé ensuite. */
+  try{ if(!localStorage.getItem('lang') && !/^fr/i.test(navigator.language||'')) location.replace('en/'); }catch(e){}
+</script>
 <style>
   :root{
     --bg:#121417; --card:#1D2027; --line:#2A2D33; --txt:#FFFFFF; --soft:#D5D8DD; --mute:#A9ADB4;
@@ -30,6 +38,10 @@
   .top img{width:48px;height:48px;border-radius:12px}
   .top .who{font-weight:800;font-size:18px}
   .top .role{color:var(--mute);font-size:13px}
+  .lang{margin-left:auto;display:flex;border:1.5px solid #3A3E47;border-radius:20px;overflow:hidden;font-size:13px;font-weight:800}
+  .lang a,.lang span{padding:6px 12px;text-decoration:none;color:var(--mute)}
+  .lang span{background:#2A2D33;color:var(--txt)}
+  .lang a:hover{color:var(--txt)}
 
   .hero{padding:44px 0 36px}
   .kicker{color:var(--or);font-weight:800;font-size:13px;letter-spacing:4px}
@@ -112,6 +124,7 @@
         <div class="who">Denis Simon</div>
         <div class="role">Batteur · Professeur de batterie</div>
       </div>
+      <nav class="lang" aria-label="Langue"><span aria-current="true">FR</span><a href="en/" hreflang="en" lang="en" onclick="try{localStorage.setItem('lang','en')}catch(e){}">EN</a></nav>
     </div>
   </header>
 
