@@ -26,10 +26,10 @@
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
-  body{background:var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;line-height:1.45;
+  body{background:radial-gradient(1000px 480px at 12% -8%,rgba(242,163,58,.09),transparent 65%) no-repeat,var(--bg);color:var(--txt);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Arial,sans-serif;line-height:1.45;
        padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   a{color:inherit}
-  .wrap{max-width:980px;margin:0 auto;padding:0 20px}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
   .or{color:var(--or)}
 
   /* En-tête */
@@ -40,7 +40,7 @@
   .lang span{background:#2A2D33;color:var(--txt)}
   .lang a:hover{color:var(--txt)}
 
-  .hero{padding:44px 0 36px}
+  .hero{padding:30px 0 14px}
   .kicker{color:var(--or);font-weight:800;font-size:13px;letter-spacing:4px}
   h1{font-size:clamp(40px,8vw,72px);font-weight:900;letter-spacing:-1.5px;line-height:1.02;margin-top:8px}
   .lead{color:var(--soft);font-size:clamp(17px,2.4vw,20px);max-width:620px;margin-top:14px}
@@ -52,7 +52,7 @@
   .btn-ghost:hover{background:#1D2027}
 
   /* Signature : Denis Simon + onlyondrums */
-  .sig{display:flex;align-items:center;gap:22px;margin-top:34px;padding:22px 26px;background:#1A1D22;border:1.5px solid #2A2D33;border-radius:18px;max-width:620px}
+  .sig{display:flex;align-items:center;gap:22px;margin-top:28px;padding:16px 24px;background:#1A1D22;border:1.5px solid #2A2D33;border-radius:18px;max-width:620px}
   .sig img{width:100px;height:100px;flex:none}
   .sig .who{font-weight:900;font-size:clamp(24px,3.4vw,30px);letter-spacing:-.3px;line-height:1.1}
   .sig .role{color:var(--mute);font-size:15px;margin-top:4px}
@@ -68,31 +68,53 @@
   }
 
   /* Sections */
-  section{padding:30px 0}
+  section{padding:26px 0}
   h2{font-size:clamp(26px,4.4vw,36px);font-weight:900;letter-spacing:-.5px}
   .sub{color:var(--mute);font-size:16px;margin-top:6px}
+  .head{display:flex;align-items:baseline;justify-content:space-between;gap:6px 24px;flex-wrap:wrap}
+  .head .sub{margin-top:0}
 
-  .fam{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:28px 0 12px}
-  .pill{color:var(--bg);font-weight:900;font-size:12px;letter-spacing:2px;padding:5px 12px;border-radius:20px}
-  .fam .desc{color:var(--soft);font-size:15px}
+  .fam{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 10px}
+  .pill{color:var(--bg);font-weight:900;font-size:11px;letter-spacing:2px;padding:4px 11px;border-radius:20px}
+  .fam .desc{color:var(--soft);font-size:14px}
 
-  .apps{display:grid;gap:12px}
-  .app{background:var(--card);border-radius:22px;padding:18px;display:grid;grid-template-columns:72px 1fr auto;gap:16px;align-items:center;border-left:5px solid var(--c)}
-  .app .icon{width:72px;height:72px;border-radius:24%}
-  .app .name{font-size:22px;font-weight:900;letter-spacing:-.3px}
-  .app .tag{color:var(--mute);font-size:15px;margin-top:2px}
-  .app .pair{color:var(--or);font-weight:700;font-size:14px;margin-top:4px}
-  .stores{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-  .store{font-size:13px;font-weight:800;text-decoration:none;padding:8px 14px;border-radius:20px;background:#2A2D33;color:var(--txt);white-space:nowrap}
+  .ess{margin-top:22px;display:grid;gap:12px 16px;align-items:end}
+  .choix{border:1.5px dashed #3A3E47;border-radius:18px;padding:16px 20px;color:var(--soft);font-size:15px}
+  .choix h3{font-size:17px;font-weight:900;color:var(--txt);margin-bottom:4px}
+  .duo{display:grid;gap:12px 16px;margin-top:22px}
+  .duo .fam{margin:10px 0 -2px}
+  .duo .fam:first-child{margin-top:0}
+
+  /* Carte d'appli : liseré de couleur en haut, QR codes à droite */
+  .app{position:relative;background:linear-gradient(180deg,#20232A,#1B1E24);border:1px solid var(--line);border-radius:18px;
+       padding:16px 16px 16px 18px;display:grid;grid-template-columns:64px 1fr auto;gap:16px;align-items:center;overflow:hidden;
+       transition:transform .15s ease,border-color .15s ease}
+  .app::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:var(--c)}
+  .app:hover{transform:translateY(-2px);border-color:#3A3E47}
+  .app .icon{width:64px;height:64px;border-radius:24%;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .app .txt{min-width:0}
+  .app .name{font-size:21px;font-weight:900;letter-spacing:-.3px;line-height:1.15}
+  .app .tag{color:var(--soft);font-size:14px;margin-top:3px}
+  .app .pair{color:var(--or);font-weight:700;font-size:13px;margin-top:3px}
+  .stores{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+  .store{font-size:12px;font-weight:800;text-decoration:none;padding:6px 12px;border-radius:20px;background:#2A2D33;color:var(--txt);white-space:nowrap}
   .store:hover{background:#363A42}
   .store.off{background:transparent;border:1.5px dashed #3A3E47;color:var(--mute)}
 
-  .qrs{display:flex;gap:12px}
-  .qr{width:104px;text-align:center;text-decoration:none}
-  .qr span{display:block;color:var(--mute);font-size:11px;font-weight:800;letter-spacing:1px;margin-top:6px}
-  .qr .box{width:104px;height:104px;background:#fff;border-radius:12px;padding:8px}
+  .qrs{display:flex;gap:10px}
+  .qr{width:78px;text-align:center;text-decoration:none;display:block}
+  .qr .box{display:block;width:78px;height:78px;background:#fff;border-radius:10px;padding:6px;transition:transform .15s ease}
+  .qr:hover .box{transform:scale(1.04)}
   .qr img{width:100%;height:100%;display:block;image-rendering:pixelated}
-  .qr .soon{border:1.5px dashed #3A3E47;background:transparent;color:var(--mute);font-size:13px;display:flex;align-items:center;justify-content:center}
+  .qr .lab{display:block;color:var(--mute);font-size:9.5px;font-weight:800;letter-spacing:.6px;margin-top:5px;white-space:nowrap}
+  .qr .soon{border:1.5px dashed #3A3E47;background:transparent;color:var(--mute);font-size:12px;display:flex;align-items:center;justify-content:center}
+
+  /* Grand écran : MODE JEU à gauche, MODE PRO à droite, rangées alignées */
+  @media (min-width:1000px){
+    .duo{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-auto-flow:column}
+    .duo .fam{margin:0 0 -2px}
+    .ess{grid-template-columns:1fr 1fr}
+  }
 
   /* E-book */
   .book{background:var(--card);border-radius:26px;padding:28px;display:grid;grid-template-columns:200px 1fr;gap:30px;align-items:center}
@@ -112,9 +134,10 @@
 
   /* Téléphone : les boutons de store suffisent, on cache les QR codes */
   @media (max-width:700px){
-    .app{grid-template-columns:60px 1fr;padding:16px}
-    .app .icon{width:60px;height:60px}
+    .app{grid-template-columns:56px 1fr;gap:14px;padding:14px 14px 14px 16px}
+    .app .icon{width:56px;height:56px}
     .qrs{display:none}
+    .choix{display:none}
     .book{grid-template-columns:1fr;text-align:center;padding:24px}
     .book img{max-width:200px;margin:0 auto}
     .book ul{text-align:left;display:inline-block}
@@ -122,7 +145,7 @@
   }
   /* Sur ordinateur, le QR code se scanne avec le téléphone : on le met en avant */
   @media (min-width:701px){
-    .hint{display:inline}
+    .sub .hint{display:inline}
   }
   .hint{display:none}
 </style>
@@ -157,14 +180,17 @@
 
   <!-- APPLIS -->
   <section id="applis">
-    <h2>Les applis DrumS<span class="or">Évolution</span></h2>
-    <p class="sub">Sur iPhone, iPad et Android. <span class="hint">Scanne le QR code avec ton téléphone, ou clique sur ton store.</span></p>
+    <div class="head">
+      <h2>Les applis DrumS<span class="or">Évolution</span></h2>
+      <p class="sub">Sur iPhone, iPad et Android. <span class="hint">Scanne le QR code avec ton téléphone, ou clique sur ton store.</span></p>
+    </div>
 
-    <div class="fam"><span class="pill" style="background:var(--ess)">L'ESSENTIEL</span><span class="desc">Pour tous les batteurs</span></div>
-    <div class="apps">
-      <div class="app" style="--c:var(--ess)">
+    <div class="ess">
+      <div>
+      <div class="fam"><span class="pill" style="background:var(--ess)">L'ESSENTIEL</span><span class="desc">Pour tous les batteurs</span></div>
+      <article class="app" style="--c:var(--ess)">
         <img class="icon" src="img/icon-metronome.png" alt="Icône DrumSMetronome" />
-        <div>
+        <div class="txt">
           <div class="name">DrumS<span class="or">Metronome</span></div>
           <div class="tag">Le métronome des batteurs</div>
           <div class="stores">
@@ -173,17 +199,20 @@
           </div>
         </div>
         <div class="qrs">
-          <a class="qr" href="https://apps.apple.com/app/id6813214317"><div class="box"><img src="img/qr-ios-metronome.png" alt="QR code DrumSMetronome sur l'App Store" /></div><span>APP STORE</span></a>
-          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.metronome"><div class="box"><img src="img/qr-android-metronome.png" alt="QR code DrumSMetronome sur Google Play" /></div><span>GOOGLE PLAY</span></a>
+          <a class="qr" href="https://apps.apple.com/app/id6813214317"><span class="box"><img src="img/qr-ios-metronome.png" alt="QR code DrumSMetronome sur App Store" /></span><span class="lab">APP STORE</span></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.metronome"><span class="box"><img src="img/qr-android-metronome.png" alt="QR code DrumSMetronome sur Google Play" /></span><span class="lab">GOOGLE PLAY</span></a>
         </div>
+      </article>
       </div>
+      <aside class="choix"><h3>Jeu ou pro ?</h3>Les applis vont par paires : la version <b style="color:var(--jeu)">jeu</b> pour progresser en t'amusant, la version <b class="or">pro</b> pour travailler comme un musicien. Choisis selon ton profil.</aside>
     </div>
 
-    <div class="fam"><span class="pill" style="background:var(--jeu)">MODE JEU</span><span class="desc">Progresse en t'amusant : étoiles, ligues et classements</span></div>
-    <div class="apps">
-      <div class="app" style="--c:var(--jeu)">
+    <!-- Deux colonnes : chaque appli jeu en face de sa version pro -->
+    <div class="duo">
+      <div class="fam"><span class="pill" style="background:var(--jeu)">MODE JEU</span><span class="desc">Progresse en t'amusant : étoiles, ligues, classements</span></div>
+      <article class="app" style="--c:var(--jeu)">
         <img class="icon" src="img/icon-quest.png" alt="Icône DrumSQuest" />
-        <div>
+        <div class="txt">
           <div class="name">DrumS<span class="or">Quest</span></div>
           <div class="tag">Les rudiments en jeu, avec sa Snare League</div>
           <div class="stores">
@@ -192,13 +221,13 @@
           </div>
         </div>
         <div class="qrs">
-          <a class="qr" href="https://apps.apple.com/app/id6813213933"><div class="box"><img src="img/qr-ios-quest.png" alt="QR code DrumSQuest sur l'App Store" /></div><span>APP STORE</span></a>
-          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.coach"><div class="box"><img src="img/qr-android-quest.png" alt="QR code DrumSQuest sur Google Play" /></div><span>GOOGLE PLAY</span></a>
+          <a class="qr" href="https://apps.apple.com/app/id6813213933"><span class="box"><img src="img/qr-ios-quest.png" alt="QR code DrumSQuest sur App Store" /></span><span class="lab">APP STORE</span></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.coach"><span class="box"><img src="img/qr-android-quest.png" alt="QR code DrumSQuest sur Google Play" /></span><span class="lab">GOOGLE PLAY</span></a>
         </div>
-      </div>
-      <div class="app" style="--c:var(--jeu)">
+      </article>
+      <article class="app" style="--c:var(--jeu)">
         <img class="icon" src="img/icon-notes.png" alt="Icône DrumSNotes" />
-        <div>
+        <div class="txt">
           <div class="name">DrumS<span class="or">Notes</span></div>
           <div class="tag">Le solfège rythmique en jeu, avec sa ligue</div>
           <div class="stores">
@@ -207,17 +236,14 @@
           </div>
         </div>
         <div class="qrs">
-          <a class="qr" href="https://apps.apple.com/app/id6816933922"><div class="box"><img src="img/qr-ios-notes.png" alt="QR code DrumSNotes sur l'App Store" /></div><span>APP STORE</span></a>
-          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.notes"><div class="box"><img src="img/qr-android-notes.png" alt="QR code DrumSNotes sur Google Play" /></div><span>GOOGLE PLAY</span></a>
+          <a class="qr" href="https://apps.apple.com/app/id6816933922"><span class="box"><img src="img/qr-ios-notes.png" alt="QR code DrumSNotes sur App Store" /></span><span class="lab">APP STORE</span></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.notes"><span class="box"><img src="img/qr-android-notes.png" alt="QR code DrumSNotes sur Google Play" /></span><span class="lab">GOOGLE PLAY</span></a>
         </div>
-      </div>
-    </div>
-
-    <div class="fam"><span class="pill" style="background:var(--or)">MODE PRO</span><span class="desc">Les outils de travail du batteur et du musicien pro</span></div>
-    <div class="apps">
-      <div class="app" style="--c:var(--or)">
+      </article>
+      <div class="fam"><span class="pill" style="background:var(--or)">MODE PRO</span><span class="desc">Les outils de travail du batteur pro</span></div>
+      <article class="app" style="--c:var(--or)">
         <img class="icon" src="img/icon-coach.png" alt="Icône DrumSCoach" />
-        <div>
+        <div class="txt">
           <div class="name">DrumS<span class="or">Coach</span></div>
           <div class="tag">Routines de rudiments au pad</div>
           <div class="pair">La version pro de DrumSQuest</div>
@@ -227,13 +253,13 @@
           </div>
         </div>
         <div class="qrs">
-          <a class="qr" href="https://apps.apple.com/app/id6818956382"><div class="box"><img src="img/qr-ios-coach.png" alt="QR code DrumSCoach sur l'App Store" /></div><span>APP STORE</span></a>
-          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.rudiments"><div class="box"><img src="img/qr-android-coach.png" alt="QR code DrumSCoach sur Google Play" /></div><span>GOOGLE PLAY</span></a>
+          <a class="qr" href="https://apps.apple.com/app/id6818956382"><span class="box"><img src="img/qr-ios-coach.png" alt="QR code DrumSCoach sur App Store" /></span><span class="lab">APP STORE</span></a>
+          <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.rudiments"><span class="box"><img src="img/qr-android-coach.png" alt="QR code DrumSCoach sur Google Play" /></span><span class="lab">GOOGLE PLAY</span></a>
         </div>
-      </div>
-      <div class="app" style="--c:var(--or)">
+      </article>
+      <article class="app" style="--c:var(--or)">
         <img class="icon" src="img/icon-accent.png" alt="Icône DrumSAccent" />
-        <div>
+        <div class="txt">
           <div class="name">DrumS<span class="or">Accent</span></div>
           <div class="tag">Écris tes breaks : solfège, rudiments, sticking</div>
           <div class="pair">La version pro de DrumSNotes</div>
@@ -243,10 +269,10 @@
           </div>
         </div>
         <div class="qrs">
-          <a class="qr" href="https://apps.apple.com/app/id6842424910"><div class="box"><img src="img/qr-ios-accent.png" alt="QR code DrumSAccent sur l'App Store" /></div><span>APP STORE</span></a>
-          <div class="qr"><div class="box soon">Bientôt</div><span>GOOGLE PLAY</span></div>
+          <a class="qr" href="https://apps.apple.com/app/id6842424910"><span class="box"><img src="img/qr-ios-accent.png" alt="QR code DrumSAccent sur App Store" /></span><span class="lab">APP STORE</span></a>
+          <div class="qr"><span class="box soon">Bientôt</span><span class="lab">GOOGLE PLAY</span></div>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 
