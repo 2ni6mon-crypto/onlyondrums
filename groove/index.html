@@ -32,7 +32,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 :focus-visible{outline:3px solid #e07018;outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:8px}
 #play{height:48px;width:124px;border:0;border-radius:24px;background:var(--teal);color:#fff;font-weight:700;font-size:18px}
-.tempo{display:flex;align-items:center;gap:10px;flex:1 1 300px;height:48px;padding:0 5px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.tempo{display:flex;align-items:center;gap:10px;flex:1 1 260px;height:48px;padding:0 5px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .act{height:42px;min-width:44px;border:0;border-radius:12px;background:#fff;font-weight:600;padding-inline:14px}
 .tempo button{width:38px;height:38px;flex:none;border:0;border-radius:50%;background:#dff0ee;color:var(--teal);display:grid;place-items:center;transition:background .15s,color .15s}.tempo button:active{background:var(--teal);color:#fff}
 .tempo button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round}
@@ -45,6 +45,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 .tempo input::-moz-range-thumb{box-sizing:border-box;width:34px;height:34px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle,#fff 0 4.5px,var(--teal) 5.5px);box-shadow:0 2px 7px #0a090855,0 0 0 1px #0a090818;transition:transform .12s}
 .tempo input:active::-webkit-slider-thumb{transform:scale(1.12)}.tempo input:active::-moz-range-thumb{transform:scale(1.12)}
 input[type=range]{flex:1;accent-color:var(--teal);height:44px}
+#swing{display:flex;align-items:center;gap:5px;padding-inline:9px 13px}#swing svg{width:22px;height:22px;fill:currentColor;color:var(--teal)}#swing[aria-pressed=true]{background:var(--teal);color:#fff}#swing[aria-pressed=true] svg{color:#fff}.sm{display:none}
 .act:disabled{opacity:.4;cursor:default}
 .row2{display:flex;flex-wrap:wrap;gap:0 24px}.tools{padding-bottom:8px}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
@@ -73,7 +74,7 @@ label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}dialog input{w
 #toast{position:fixed;left:50%;bottom:20px;translate:-50% 0;background:var(--ink);color:#fff;border-radius:14px;padding:12px 18px;font-weight:600;width:max-content;max-width:calc(100vw - 32px);z-index:20}#toast:empty{display:none}
 #wrap{scroll-snap-type:x proximity;scroll-padding-left:var(--name);padding-bottom:6px}
 #grid{display:grid;row-gap:2px;width:100%}
-.name{grid-column:1;position:sticky;left:0;z-index:2;background:var(--paper);display:flex;align-items:center;font-size:14.5px;font-weight:600;padding-right:8px;line-height:1.1}
+.name{box-shadow:0 0 0 1px var(--paper);grid-column:1;position:sticky;left:0;z-index:2;background:var(--paper);display:flex;align-items:center;font-size:14.5px;font-weight:600;padding-right:8px;line-height:1.1}
 .name svg{width:24px;height:24px;flex:none;margin-right:4px}
 .num{display:grid;grid-auto-flow:column;place-content:center;align-items:center;font-size:14px;line-height:20px;color:var(--soft);border-radius:8px;margin-inline:2px}
 .num.b{font-weight:700;font-size:16px;color:var(--ink)}
@@ -97,12 +98,13 @@ label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}dialog input{w
 .now{background:var(--glow)}.c.f.now:not(.on){background:var(--glow)}.c.now.on{box-shadow:0 0 0 3px #e9ad1c}
 @media(hover:hover){.c:not(.on):hover{background:#dff0ee}}
 .hint{font-size:14px;color:var(--soft);max-width:72ch;padding-bottom:6px}.hint p{margin:2px 0 18px}.hint summary{width:max-content;padding:6px 0;font-weight:600;color:var(--teal);cursor:pointer}
-@media(max-width:960px){.top{flex-wrap:wrap}.mine{order:1;flex:1 0 100%;margin:0}#title{order:2;flex:1 0 100%;margin:0}}
+@media(min-width:1070px) and (pointer:fine){:root{--beat:146px}}      /* les 6 temps du 6/4 tiennent en entier */
+@media(max-width:960px){.top{flex-wrap:wrap}.mine{order:1;flex:1 0 100%;margin:0}#title{order:2;flex:1 0 100%;margin:0}.lg{display:none}.sm{display:inline}}
 @media(max-width:700px){
 :root{--name:86px;--beat:156px;--cell:calc((100vw - 32px - 86px - 14px)/8)}
 h1{font-size:22px}.top{gap:6px 8px}#title{font-size:15px}.mine{margin:0;gap:6px}.cap{flex:1 1 auto;height:36px;font-size:13.5px;gap:6px;padding:0 9px 0 4px}.cap i{width:29px;height:29px}.cap svg{width:19px;height:19px}.face{height:38px;padding:0 9px;gap:6px}.face b{font-size:14px}.staff{display:none}#sigFace{font-size:16px;line-height:15px}
 .bar{padding-block:8px 6px;gap:6px 8px}
-#play{height:44px;width:auto;flex:1;font-size:17px}.act{font-size:14px;padding-inline:10px}.tempo{order:1;flex-basis:100%;gap:8px}.tempo button{width:40px;height:40px}.tempo output{width:98px;padding-left:4px;font-size:22px;gap:4px}
+#play{height:44px;width:auto;flex:1;font-size:17px}.act{font-size:14px;padding-inline:9px}#swing{padding-inline:6px 9px;gap:2px}#swing svg{width:19px}.tempo{order:1;flex-basis:100%;gap:8px}.tempo button{width:40px;height:40px}.tempo output{width:98px;padding-left:4px;font-size:22px;gap:4px}
 .row2{display:block}.tools{padding-bottom:6px}
 fieldset{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:6px}
 legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
@@ -113,20 +115,20 @@ legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidd
 </style>
 </head>
 <body>
-<header><div class="in"><div class="top"><h1>DrumSGroove</h1><p id="title" hidden></p><div class="mine"><button class="cap" id="mine"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17V5.5l9-2V15"/><ellipse cx="7.4" cy="17.2" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.4" cy="15.2" rx="2.7" ry="2.2" fill="currentColor"/></svg></i>Mes grooves</button><button class="cap" id="share"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V4M8 7.5L12 3.5l4 4M6.5 11.5H5v8.5h14v-8.5h-1.5"/></svg></i>Partager</button><button class="cap" id="mixer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><path d="M3.8 14.5h4.4M9.8 8h4.4M15.8 12h4.4" stroke-width="4"/></svg></i>Mixer</button></div><div class="pick"><span class="face"><svg class="staff" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 3h24M1 6.500h24M1 10h24M1 13.500h24M1 17h24" stroke-width=".9"/><path d="M1.500 3v14M24.500 3v14" stroke-width="2"/><path id="lenBar" stroke-width="1.400"/></svg><b id="lenFace"></b><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.500-4.500"/></svg><select id="len" aria-label="Nombre de mesures"><option value="1">1 mesure</option><option value="2">2 mesures</option><option value="4">4 mesures</option></select></span><span class="face sig"><span id="sigFace" aria-hidden="true"></span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.500-4.500"/></svg><select id="sig" aria-label="Signature"><option>4/4</option><option>3/4</option><option>5/4</option><option>7/4</option><option>6/8</option><option>12/8</option></select></span></div></div>
+<header><div class="in"><div class="top"><h1>DrumSGroove</h1><p id="title" hidden></p><div class="mine"><button class="cap" id="mine"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17V5.5l9-2V15"/><ellipse cx="7.4" cy="17.2" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.4" cy="15.2" rx="2.7" ry="2.2" fill="currentColor"/></svg></i>Mes grooves</button><button class="cap" id="share"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V4M8 7.5L12 3.5l4 4M6.5 11.5H5v8.5h14v-8.5h-1.5"/></svg></i>Partager</button><button class="cap" id="mixer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><path d="M3.8 14.5h4.4M9.8 8h4.4M15.8 12h4.4" stroke-width="4"/></svg></i>Mixer</button></div><div class="pick"><span class="face"><svg class="staff" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 3h24M1 6.500h24M1 10h24M1 13.500h24M1 17h24" stroke-width=".9"/><path d="M1.500 3v14M24.500 3v14" stroke-width="2"/><path id="lenBar" stroke-width="1.400"/></svg><b id="lenFace"></b><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.500-4.500"/></svg><select id="len" aria-label="Nombre de mesures"><option value="1">1 mesure</option><option value="2">2 mesures</option><option value="4">4 mesures</option></select></span><span class="face sig"><span id="sigFace" aria-hidden="true"></span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.500-4.500"/></svg><select id="sig" aria-label="Signature"><option>4/4</option><option>3/4</option><option>5/4</option><option>6/4</option><option>7/4</option><option>6/8</option><option>12/8</option></select></span></div></div>
 <div class="scroll" id="sheet"><svg id="score" viewBox="0 0 760 198" role="img" aria-label="Partition du groove"></svg></div></div></header>
 <main class="in">
 <div class="bar">
 <button id="play">Écouter</button>
 <div class="tempo"><button id="less" aria-label="Ralentir"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"/></svg></button><input id="bpm" type="range" min="40" max="220" value="88" aria-label="Tempo"><button id="more" aria-label="Accélérer"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12"/></svg></button><output id="out" for="bpm">88<small>BPM</small></output></div>
-<button class="act" id="undo" disabled>Annuler</button><button class="act" id="clear">Tout effacer</button>
+<button class="act" id="swing" aria-label="Swing / Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 17V5.500h11V17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.600 4.600h12.800v3.200H6.600z"/><ellipse cx="5" cy="17.500" rx="3.300" ry="2.700"/><ellipse cx="16" cy="17.500" rx="3.300" ry="2.700"/></svg><span class="lg">Swing / Shuffle</span><span class="sm">Swing</span></button><button class="act" id="undo" disabled>Annuler</button><button class="act" id="clear" aria-label="Tout effacer"><span class="lg">Tout effacer</span><span class="sm">Effacer</span></button>
 </div>
 <div class="row2"><div class="tools">
 <fieldset id="lvl" role="radiogroup"><legend>Nuance</legend></fieldset>
 </div>
 <div id="bars" hidden><span class="lab">Mesure</span><div id="tabs" role="group" aria-label="Mesure affichée dans la grille"></div><button class="act" id="copy"></button><div id="dest" role="group" aria-label="Copier vers" hidden></div></div></div>
 <div class="scroll" id="wrap"><div id="grid"></div></div>
-<details class="hint"><summary>Aide</summary><p>Choisis une nuance, puis touche une case. Touche-la à nouveau pour l'effacer. La ride, le HH et la snare ne jouent chacun qu'un son à la fois : si tu en touches un autre au même endroit, il remplace le premier.<br>La ligne Doigté est facultative : touche une de ses cases et choisis D (droite), G (gauche), K (kick) ou H (HH pedal). Sur la partition, la droite est un rond blanc, la gauche un rond noir, le kick un carré blanc et le HH Pedal un carré noir.<br>Avec 2 ou 4 mesures, la grille montre une mesure à la fois : choisis-la avec son numéro, ou en la touchant sur la partition. « Copier » recopie toute la mesure affichée dans une autre. <br>Sons : batteries acoustiques Virtuosity Drums et Big Rusty Drums (grosse caisse), libres de droits (CC0).<br>En 4/4 et 3/4, touche un nombre au-dessus d'un temps pour choisir combien de notes il contient : 3 triolet, 4 doubles croches, 5 quintolet, 6 sextolet, 7 septolet, 8 triples croches. Les autres temps ne changent pas. En 6/8 et 12/8, le tempo est celui de la noire pointée.<br>« Mes grooves » garde tes grooves sur cet appareil. « Partager » crée un lien qui ouvre le groove, prêt à écouter.</p></details>
+<details class="hint"><summary>Aide</summary><p>Choisis une nuance, puis touche une case. Touche-la à nouveau pour l'effacer. La ride, le HH et la snare ne jouent chacun qu'un son à la fois : si tu en touches un autre au même endroit, il remplace le premier.<br>La ligne Doigté est facultative : touche une de ses cases et choisis D (droite), G (gauche), K (kick) ou H (HH pedal). Sur la partition, la droite est un rond blanc, la gauche un rond noir, le kick un carré blanc et le HH Pedal un carré noir.<br>Avec 2 ou 4 mesures, la grille montre une mesure à la fois : choisis-la avec son numéro, ou en la touchant sur la partition. « Copier » recopie toute la mesure affichée dans une autre. <br>Sons : batteries acoustiques Virtuosity Drums et Big Rusty Drums (grosse caisse), libres de droits (CC0).<br>En 4/4 et 3/4, touche un nombre au-dessus d'un temps pour choisir combien de notes il contient : 3 triolet, 4 doubles croches, 5 quintolet, 6 sextolet, 7 septolet, 8 triples croches. Les autres temps ne changent pas. En 6/8 et 12/8, le tempo est celui de la noire pointée.<br>« Swing / Shuffle » joue deux croches comme un triolet sans la note du milieu, sans changer l'écriture. L'indication s'affiche sous le tempo. En 6/8 et 12/8, le rythme est déjà ternaire.<br>« Mes grooves » garde tes grooves sur cet appareil. « Partager » crée un lien qui ouvre le groove, prêt à écouter.</p></details>
 </main>
 <dialog id="dMine" aria-labelledby="hMine"><div class="dh"><h2 id="hMine">Mes grooves</h2><button class="act x" data-close>Fermer</button></div>
 <form id="fSave"><label for="nSave">Nom du groove</label><input id="nSave" maxlength="40" autocomplete="off" placeholder="Shuffle lent"><div class="dr"><button class="go" id="save">Enregistrer</button><button class="act" type="button" id="saveNew">Enregistrer comme nouveau</button></div></form>
@@ -170,7 +172,7 @@ let name='',id=null;                 // nom du groove affiché, et son numéro s
 let brush={l:'normal'},bpm=88,past=[],lit=-1;
 let groove={};                       // groove['snare'][4] = {l:'accent',a:'plain'}
 // Signatures : nombre de temps, et cases par temps en 6/8 et 12/8 (6 doubles par noire pointée). Sinon une division de DIVS, choisie temps par temps.
-const SIGS={'4/4':{b:4},'3/4':{b:3},'6/8':{b:2,n:6},'12/8':{b:4,n:6},'5/4':{b:5},'7/4':{b:7}};      // ordre à ne pas changer : les liens de partage s'en servent
+const SIGS={'4/4':{b:4},'3/4':{b:3},'6/8':{b:2,n:6},'12/8':{b:4,n:6},'5/4':{b:5},'7/4':{b:7},'6/4':{b:6}};      // ordre à ne pas changer : les liens de partage s'en servent
 const empty=(sig='4/4',div=[4,4,4,4])=>({sig,div,...Object.fromEntries(ROWS.map(i=>[i.id,Array(div.reduce((a,n)=>a+n,0)).fill(null)]))});
 const DIVS=[[3,'triolet'],[4,'doubles croches'],[5,'quintolet'],[6,'sextolet'],[7,'septolet'],[8,'triples croches']];
 let view=0,per=4;                    // mesure affichée dans la grille ; temps par mesure
@@ -180,10 +182,11 @@ function measure(){per=SIGS[groove.sig].b;ST=[];START=[];groove.div.forEach((n,b
 // Le groove est une suite de temps ; split le découpe en mesures, join les remet bout à bout.
 function split(g){let at=0;const p=SIGS[g.sig].b;return Array.from({length:bars(g)},(_,m)=>{
  const div=g.div.slice(m*p,m*p+p),n=div.reduce((a,v)=>a+v,0),rows=Object.fromEntries(ROWS.map(i=>[i.id,g[i.id].slice(at,at+n)]));at+=n;return{div,rows}})}
-const join=(sig,list)=>({sig,div:list.flatMap(m=>m.div),...Object.fromEntries(ROWS.map(i=>[i.id,list.flatMap(m=>m.rows[i.id])]))});
+// sw : shuffle, pour tout le groove. Les croches restent écrites droites ; seule la lecture les rend ternaires.
+const join=(sig,list,sw)=>({sig,...sw&&{sw:true},div:list.flatMap(m=>m.div),...Object.fromEntries(ROWS.map(i=>[i.id,list.flatMap(m=>m.rows[i.id])]))});
 function resize(n){remember();const l=split(groove),blank=split(empty(groove.sig,beatsOf(groove.sig,4)))[0];
- groove=join(groove.sig,Array.from({length:n},(_,m)=>l[m]??blank));draw()}
-function copyBar(to){remember();const l=split(groove);for(const m of to)l[m]=l[view];groove=join(groove.sig,l);draw()}
+ groove=join(groove.sig,Array.from({length:n},(_,m)=>l[m]??blank),groove.sw);draw()}
+function copyBar(to){remember();const l=split(groove);for(const m of to)l[m]=l[view];groove=join(groove.sig,l,groove.sw);draw()}
 // Où va chaque case quand un temps change de division. En triolet, la croche « et » devient la 3e note (shuffle) ; en sextolet, elle reste au milieu du temps.
 // c = temps de 6/8 ou 12/8. Les passages absents de la table se font en deux fois, par les doubles croches.
 const MOVE={'4>3':[0,1,2,2],'3>4':[0,1,2],'4>6':[0,1,3,4],'6>4':[0,1,1,2,3,3],'3>6':[0,2,4],'6>3':[0,0,1,1,2,2],'4>8':[0,2,4,6],'8>4':[0,0,1,1,2,2,3,3],
@@ -199,6 +202,7 @@ function reshape(sig,div){
     [...v.keys()].sort((p,q)=>strong(x,y,p)-strong(x,y,q)).forEach(k=>{if(v[k])to[MOVE[x+'>'+y][k]]??=v[k]});v=to}
    for(let k=0;k<n;k++)if(v[k])g[i.id][at+k]=v[k]}
   at+=n});
+ if(old.sw&&!SIGS[sig].n)g.sw=true;                         // 6/8 et 12/8 sont déjà ternaires
  groove=g;draw()}
 function demo(){const g=empty(),put=(i,s,l='normal',a='plain')=>s.forEach(k=>g[i][k]={l,a});
  put('hat',[0,2,4,6,8,10,12]);put('hat',[14],'normal','open');put('snare',[4,12],'accent');put('snare',[7,9],'ghost');put('kick',[0,8,10]);return g}
@@ -221,7 +225,7 @@ function icon(ins,c){const up=c.l==='accent';
 
 // ---------- Partition ----------
 const S=14,R=8.5,TOP=92,LOW=TOP+4*S,X0=118,BEAM=33;let W=760,BX=[],BW=[],BL=[];   // début, largeur et ligne de chaque temps
-const H=184,big=matchMedia('(min-width:1000px)');            // sur grand écran, 2 mesures par ligne (1 seule en 5/4 et 7/4) ; sinon une seule ligne à faire défiler
+const H=184,big=matchMedia('(min-width:1000px)');            // sur grand écran, 2 mesures par ligne (1 seule en 5/4, 6/4 et 7/4) ; sinon une seule ligne à faire défiler
 big.onchange=()=>drawScore();
 const cursor=s=>{const c=$('cur');if(c){c.setAttribute('x',s<0?-99:xOf(s)-14);c.setAttribute('y',3+(s<0?0:BL[ST[s].b]*H))}};
 const yOf=p=>LOW-p*S/2,xOf=s=>BX[ST[s].b]+ST[s].k*BW[ST[s].b]/ST[s].n;
@@ -297,6 +301,9 @@ function beat(b){
   o+=`<text x="${x}" y="${y}" font-family="DenCOACH,system-ui" font-size="15" text-anchor="middle">${tup}</text>`;
   if(br)o+=`<path d="M${at(0)+R-4} ${y+1}v-6H${x-10}M${x+10} ${y-5}H${at(z.k)+R+4}v6" stroke="currentColor" stroke-width="1.3" fill="none"/>`}
  return o}
+// Indication de shuffle, sous le tempo : deux croches = noire et croche de triolet
+const shuffle=()=>{const n=(x,f)=>`<ellipse cx="${x}" cy="81" rx="4" ry="3.300"/><path d="M${x+3.4} 81V64" stroke="currentColor" stroke-width="1.300"/>`+(f?`<path d="M${x+2.8} 64h1.300q.6 4 4 6.500q3 3 .8 8q0 -5 -5 -7z"/>`:'');
+ return `<g id="swung" transform="translate(4 2)">${n(29)}${n(42)}<rect x="31.800" y="62.500" width="14.300" height="3.500"/><path d="M53 74.500h7M53 78h7" stroke="currentColor" stroke-width="1.300"/>${n(70)}${n(87,1)}<path d="M69 62.500v-3.500h7.500M85.500 59H94v3.500" stroke="currentColor" stroke-width="1.100" fill="none"/><text x="81" y="62.500" font-family="DenCOACH,system-ui" font-size="10" text-anchor="middle">3</text></g>`};
 function drawScore(){
  const [up,down]=groove.sig.split('/'),want=groove.div.map(n=>SIGS[groove.sig].n?218:{5:178,6:200,7:228,8:256}[n]||158),N=bars(),many=N>1,row=many&&big.matches?per>4?1:2:N,GAP=24;
  const total=(a,z)=>want.slice(a*per,z*per).reduce((x,n)=>x+n,0),lines=[];
@@ -324,7 +331,7 @@ function drawScore(){
   let staff='';for(let i=0;i<5;i++)staff+=`<path d="M8 ${TOP+i*S}H${W-8}" stroke="#0a0908" stroke-width=".8"/>`;
   staff+=`<rect x="20" y="${TOP+S}" width="6" height="${S*2}"/><rect x="31" y="${TOP+S}" width="6" height="${S*2}"/>`;
   if(!q)staff+=`<g font-family="DenCOACH,system-ui" font-size="33" text-anchor="middle"><text x="68" y="${TOP+S*2-2}">${up}</text><text x="68" y="${LOW-2}">${down}</text></g>
- <g id="pulse"><circle cx="25" cy="52" r="4.6"/><path d="M29.6 52V32" stroke="currentColor" stroke-width="1.3"/>${down==='8'?'<circle cx="35" cy="52" r="1.7"/>':''}<text id="bt" x="41" y="55" font-family="DenCOACH,system-ui" font-size="14">= ${bpm}</text></g>`;
+ <g id="pulse" transform="translate(-16 -33) scale(1.45)"><circle cx="25" cy="52" r="4.6"/><path d="M29.6 52V32" stroke="currentColor" stroke-width="1.3"/>${down==='8'?'<circle cx="35" cy="52" r="1.7"/>':''}<text id="bt" x="41" y="55" font-family="DenCOACH,system-ui" font-size="14">= ${bpm}</text></g>`+(groove.sw?shuffle():'');
   if(q===lines.length-1)staff+=`<path d="M${W-15} ${TOP}V${LOW}" stroke="currentColor" stroke-width="1.5"/><rect x="${W-12}" y="${TOP}" width="4.5" height="${S*4}"/>`;
   o+=`<g transform="translate(0 ${q*H})" fill="#0a0908" color="#0a0908">${staff}${g}</g>`});
  keep();$('score').innerHTML=under+'<rect id="cur" height="178" rx="8" width="32" x="-99" y="3" fill="#ffe08a"/>'+o+over;cursor(lit);fit()}
@@ -370,7 +377,7 @@ function draw(){
  const old=ST,q=per,was=shown;measure();view=Math.min(view,bars()-1);
  if(built!==groove.sig+groove.div){const sig=built.slice(0,groove.sig.length)!==groove.sig;light(-1);buildGrid();retime(old,q);if(sig)$('wrap').scrollLeft=$('sheet').scrollLeft=0}
  else if(shown!==view){const l=lit;light(-1);buildGrid();light(l)}
- $('sig').value=groove.sig;$('len').value=bars();faces();
+ $('sig').value=groove.sig;$('len').value=bars();faces();$('swing').setAttribute('aria-pressed',!!groove.sw);$('swing').disabled=!!SIGS[groove.sig].n;$('swing').title=SIGS[groove.sig].n?'Déjà ternaire':'Croches jouées en ternaire';
  for(const o of LINES)for(let[s,z]=span();s<z;s++)drawCell(o,s);
  drawScore();drawBars();$('undo').disabled=!past.length;
  if(was!==view){$('wrap').scrollLeft=0;if(!playing)follow($('sheet'),view?(BX[view*per]-30)*$('score').clientWidth/W:0,1e9,0)}}
@@ -489,15 +496,19 @@ function hit(id,c,t){if(!buf)return;
  const q={n,t};queue.push(q);n.onended=()=>{queue=queue.filter(v=>v!==q);p.disconnect();s.disconnect()}}
 
 // ---------- Lecture en boucle ----------
+// Place d'une case dans le temps, de 0 à 1. En shuffle, la croche « et » tombe aux deux tiers du temps et les doubles suivent ; triolets, sextolets, 5 et 7 ne bougent pas.
+let swung=false;                                              // le shuffle entre et sort au début d'un temps, pour ne pas casser la pulsation
+const pos=(k,n)=>{const f=k/n;return!swung||n!==4&&n!==8?f:f<.5?f*4/3:2/3+(f-.5)*2/3};
 let playing=false,next=0,step=0,timer,marks=[];
 function plan(){while(next<ctx.currentTime+.13){
+ const{k,n}=ST[step];if(!k)swung=!!groove.sw;
  for(const i of[...INS].reverse()){const c=groove[i.id][step];if(c)hit(i.id,c,next)}
- marks.push([next,step]);next+=60/bpm/ST[step].n;step=(step+1)%ST.length}}
+ marks.push([next,step]);next+=60/bpm*(pos(k+1,n)-pos(k,n));step=(step+1)%ST.length}}
 function retime(old,q){                                        // la grille change pendant la lecture : on repart à la case suivante, sans casser la pulsation (q = anciens temps par mesure)
- if(!playing||!old.length)return;const{b:o,k,n}=old[step],f=k/n,m=o/q|0,b=o%q<per?m*per+o%q:-1;marks=[];
+ if(!playing||!old.length)return;const{b:o,k,n}=old[step],f=pos(k,n),m=o/q|0,b=o%q<per?m*per+o%q:-1;marks=[];
  let s,to=1;
  if(START[b]===undefined){s=START[(m+1)*per]??0;if(!f)to=0}      // ce temps n'existe plus : mesure suivante
- else{s=ST.findIndex(c=>c.b===b&&c.k/c.n>=f-1e-6);if(s>=0)to=ST[s].k/ST[s].n;else s=START[b+1]??0}
+ else{s=ST.findIndex(c=>c.b===b&&pos(c.k,c.n)>=f-1e-6);if(s>=0)to=pos(ST[s].k,ST[s].n);else s=START[b+1]??0}
  next+=(to-f)*60/bpm;step=s}
 function light(s){if(s===lit)return;
  for(const k of[lit,s])if(nums[k]){nums[k].classList.toggle('now',k===s);for(const{key}of LINES)cells[key][k].classList.toggle('now',k===s)}
@@ -528,16 +539,17 @@ $('bpm').oninput=e=>tempo(+e.target.value);$('less').onclick=()=>tempo(bpm-1);$(
 $('undo').onclick=()=>{if(!past.length)return;const a=split(groove);const{_:was,...g}=JSON.parse(past.pop());groove=g;if(was)({name,id}=was,tempo(was.bpm),title());const b=split(groove);
  if(a.length===b.length){const ch=b.map((m,j)=>j).filter(j=>!same(a[j],b[j]));if(ch.length&&!ch.includes(view))view=ch[0]}   // montre la mesure où l'annulation agit
  draw()};
-$('clear').onclick=()=>{if(ROWS.some(i=>groove[i.id].some(Boolean))){remember();groove=empty(groove.sig,groove.div);draw()}};
+$('swing').onclick=()=>{remember();if(groove.sw)delete groove.sw;else groove.sw=true;draw()};
+$('clear').onclick=()=>{if(ROWS.some(i=>groove[i.id].some(Boolean))){remember();groove={...empty(groove.sig,groove.div),...groove.sw&&{sw:true}};draw()}};
 
 // ---------- Le groove en un code court ----------
 // Tout tient dans une suite de lettres et de chiffres : signature, mesures, tempo, nom, puis les cases, bit par bit.
-// Le même code sert au lien et à la sauvegarde. « g1 » est la version d'origine, « g2 » la même avec Crash 2, « g3 » avec cloche de ride et cowbell, « g4 » en 5/4 ou 7/4 : les anciens liens restent lisibles.
+// Le même code sert au lien et à la sauvegarde. « g1 » est la version d'origine, « g2 » la même avec Crash 2, « g3 » avec cloche de ride et cowbell, « g4 » en 5/4, 6/4 ou 7/4, « g5 » en shuffle : les anciens liens restent lisibles.
 const ABC='0123456789abcdefghijklmnopqrstuv',LENS=[1,2,4],SIGN=Object.keys(SIGS),ARTS={ride:['plain','bell'],hat:['plain','open'],snare:['plain','cross','rim']};
 const rowsOf=v=>ROWS.filter(i=>(v>2||i.id!=='cow')&&(v>1||i.id!=='crash2')),artsOf=(v,id)=>id!=='ride'||v>2?ARTS[id]:null;
 const seal=t=>{let h=7;for(const c of t)h=(h*33+c.charCodeAt(0))%1048573;return[0,5,10,15].map(k=>ABC[h>>k&31]).join('')};
 function encode(g,bpm,name){
- let bits='';const put=(v,n)=>bits+=v.toString(2).padStart(n,'0'),cmp=SIGS[g.sig].n,l=split(g),ver=SIGS[g.sig].b>4?4:g.cow.some(Boolean)||g.ride.some(c=>c?.a==='bell')?3:g.crash2.some(Boolean)?2:1;
+ let bits='';const put=(v,n)=>bits+=v.toString(2).padStart(n,'0'),cmp=SIGS[g.sig].n,l=split(g),ver=g.sw?5:SIGS[g.sig].b>4?4:g.cow.some(Boolean)||g.ride.some(c=>c?.a==='bell')?3:g.crash2.some(Boolean)?2:1;
  let by=new TextEncoder().encode(name);while(by.length>63){name=[...name].slice(0,-1).join('');by=new TextEncoder().encode(name)}
  put(SIGN.indexOf(g.sig),ver>3?3:2);put(LENS.indexOf(l.length),2);put(bpm,8);put(by.length,6);by.forEach(v=>put(v,8));
  l.forEach((m,q)=>{if(q){const twin=same(m,l[q-1]);put(+twin,1);if(twin)return}                    // mesure identique à la précédente : 1 bit
@@ -549,7 +561,7 @@ function encode(g,bpm,name){
  let t='';for(let k=0;k<bits.length;k+=5)t+=ABC[parseInt(bits.slice(k,k+5).padEnd(5,'0'),2)];
  return`g${ver}-`+t+seal(t)}
 function decode(code){try{
- const[,ver,t,h]=/^#?g([1234])-([0-9a-v]+)([0-9a-v]{4})[^0-9a-v]*$/.exec(code.trim().toLowerCase());if(seal(t)!==h)return null;       // lien abîmé ou coupé
+ const[,ver,t,h]=/^#?g([1-5])-([0-9a-v]+)([0-9a-v]{4})[^0-9a-v]*$/.exec(code.trim().toLowerCase());if(seal(t)!==h)return null;       // lien abîmé ou coupé
  const bits=[...t].map(c=>ABC.indexOf(c).toString(2).padStart(5,'0')).join('');let p=0;
  const get=n=>{if(p+n>bits.length)throw 0;p+=n;return parseInt(bits.slice(p-n,p),2)},ok=v=>{if(v===undefined)throw 0;return v};
  const sig=ok(SIGN[get(+ver>3?3:2)]),N=ok(LENS[get(2)]),bpm=get(8),name=new TextDecoder().decode(Uint8Array.from({length:get(6)},()=>get(8))),{b,n}=SIGS[sig],l=[];
@@ -559,7 +571,7 @@ function decode(code){try{
    if(i===FIN)return FINGERS[get(2)][0];
    const l=LVL[get(2)][0],t=artsOf(+ver,i.id);return{l,a:t?ok(t[get(t.length-1)]):'plain'}})}
   l.push({div,rows})}
- return{groove:join(sig,l),bpm,name}}catch{return null}}
+ return{groove:join(sig,l,ver==='5'&&!n),bpm,name}}catch{return null}}
 
 // ---------- Mes grooves : gardés dans ce navigateur ----------
 const KEY='drumsgroove.mes-grooves',DRAFT='drumsgroove.en-cours';
@@ -573,7 +585,7 @@ function toast(t){$('toast').textContent=t;clearTimeout(hush);hush=setTimeout(()
 function title(){$('title').textContent=name;$('title').hidden=!name}
 function open(d,n){past.push(JSON.stringify({...groove,_:{name,id,bpm}}));if(playing)stop();                   // « Annuler » ramène au groove précédent
  groove=d.groove;name=d.name;id=n;view=0;tempo(d.bpm);title();draw();$('sheet').scrollLeft=$('wrap').scrollLeft=0}
-const about=d=>`${d.groove.sig} · ${bars(d.groove)} mesure${bars(d.groove)>1?'s':''} · ${d.bpm} BPM`;
+const about=d=>`${d.groove.sig} · ${bars(d.groove)} mesure${bars(d.groove)>1?'s':''} · ${d.bpm} BPM${d.groove.sw?' · swing':''}`;
 function drawList(){const l=load(KEY,[]),mine=l.some(v=>v.id===id);if(!mine)id=null;
  $('saveNew').hidden=!mine;$('save').textContent=mine?'Enregistrer les changements':'Enregistrer';
  $('list').replaceChildren(...l.map(v=>{const d=decode(v.code),li=document.createElement('li'),o=document.createElement('button'),b=document.createElement('b'),m=document.createElement('small'),x=document.createElement('button');
