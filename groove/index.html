@@ -30,7 +30,11 @@ h1{font:400 30px/1 DenCOACH,system-ui,sans-serif;margin:0}
 #score{display:block;width:100%;min-width:600px;height:auto}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:3px solid #e07018;outline-offset:2px}
-.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding-block:8px}
+.bar{display:flex;gap:12px;align-items:center;padding-block:8px;position:sticky;top:0;z-index:5;background:var(--paper)}.go1{display:contents}.tempo{order:1}.go1 .act{order:2}
+.tog[aria-pressed=true]{background:var(--teal);color:#fff}
+.ed{display:flex;gap:8px;margin-left:auto;order:3}.ed .act{height:38px;display:flex;align-items:center;justify-content:center;gap:6px}.ed svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.row2:has(#bars:not([hidden])) .ed span{display:none}
+#fresh{width:100%;height:48px;color:var(--teal);margin-bottom:16px;box-shadow:inset 0 0 0 1.5px var(--teal)}
 #play{height:48px;width:124px;border:0;border-radius:24px;background:var(--teal);color:#fff;font-weight:700;font-size:18px}
 .tempo{display:flex;align-items:center;gap:10px;flex:1 1 260px;height:48px;padding:0 5px;border-radius:24px;background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
 .act{height:42px;min-width:44px;border:0;border-radius:12px;background:#fff;font-weight:600;padding-inline:14px}
@@ -47,7 +51,7 @@ button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webk
 input[type=range]{flex:1;accent-color:var(--teal);height:44px}
 #swing{display:flex;align-items:center;gap:5px;padding-inline:9px 13px}#swing svg{width:22px;height:22px;fill:currentColor;color:var(--teal)}#swing[aria-pressed=true]{background:var(--teal);color:#fff}#swing[aria-pressed=true] svg{color:#fff}.sm{display:none}
 .act:disabled{opacity:.4;cursor:default}
-.row2{display:flex;flex-wrap:wrap;gap:0 24px}.tools{padding-bottom:8px}
+.row2{display:flex;flex-wrap:wrap;gap:0 20px}.tools{padding-bottom:8px}
 fieldset{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 legend{float:left;font-weight:600;padding:0;margin-right:8px}
 .tool{height:38px;border:2px solid transparent;border-radius:12px;background:#fff;padding:0 12px 0 6px;display:flex;align-items:center;gap:4px;font-size:15px}
@@ -76,17 +80,20 @@ label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}dialog input{w
 #wrap{scroll-snap-type:x proximity;scroll-padding-left:var(--name);padding-bottom:6px}
 #grid{display:grid;row-gap:2px;width:100%}
 .name{box-shadow:0 0 0 1px var(--paper);grid-column:1;position:sticky;left:0;z-index:2;background:var(--paper);display:flex;align-items:center;font-size:14.5px;font-weight:600;padding-right:8px;line-height:1.1}
+button.name{border:0;text-align:left;border-radius:8px;padding:0 5px 0 0}button.name::after{content:"";margin-left:auto;border:4px solid transparent;border-left-color:var(--teal);border-right:0;flex:none}button.name[aria-expanded=true]{background:#dff0ee}
+#fill{position:fixed;z-index:9;display:flex;gap:6px;padding:8px;background:#fff;border-radius:16px;box-shadow:0 6px 28px #0a090840,0 0 0 1px #0a090814}#fill[hidden]{display:none}
+#fill button{height:48px;border:0;border-radius:12px;background:#dff0ee;font-weight:600;font-size:14px;padding:0 11px}#fill .x{background:#e4e1d8}
 .name svg{width:24px;height:24px;flex:none;margin-right:4px}
 .num{display:grid;grid-auto-flow:column;place-content:center;align-items:center;font-size:14px;line-height:20px;color:var(--soft);border-radius:8px;margin-inline:2px}
 .num.b{font-weight:700;font-size:16px;color:var(--ink)}
-.c{height:var(--h);border:0;border-radius:8px;background:#fff;margin-inline:2px;padding:0;display:grid;place-items:center}
+.c{height:var(--h);border:0;border-radius:8px;background:#fff;box-shadow:inset 0 0 0 1px #b3aea1;margin-inline:2px;padding:0;display:grid;place-items:center}
 .b{scroll-snap-align:start}
 .sub{height:32px;margin:0 2px;border-radius:16px;background:#e4e1d8;display:flex;padding:2px}
 .sub button{flex:1;min-width:0;border:0;border-radius:14px;background:none;color:var(--ink);font-size:15px;font-weight:600;padding:0}
 .sub [aria-checked=true]{background:var(--teal);color:#fff}
 @media(hover:hover){.sub button:not([aria-checked=true]):hover{background:#fff}}
 .c svg{width:30px;height:min(30px,var(--h));max-width:100%;pointer-events:none}
-.c.on{background:var(--ink);color:#fff}.c.on.m{background:var(--teal)}.c.on.t{background:#a8501f}
+.c.on{background:var(--ink);color:#fff;box-shadow:none}.c.f.on{box-shadow:inset 0 0 0 1px #b3aea1}.c.on.m{background:var(--teal)}.c.on.t{background:#a8501f}
 .c.soft{background:#55514a}.c.soft.m{background:#3f8f8d}.c.on.soft.t{background:#bd7048}
 .c.ghost{background:#c9c5ba;color:var(--ink)}.c.ghost.m{background:#a9d3d0;color:var(--ink)}.c.on.ghost.t{background:#ecc3a8;color:var(--ink)}
 .c.f{margin-top:4px;font:400 19px/1 DenCOACH,system-ui,sans-serif;background:#e4e1d8}.name.f{margin-top:4px}
@@ -100,16 +107,18 @@ label{display:block;font-weight:600;font-size:15px;margin:0 0 4px}dialog input{w
 @media(hover:hover){.c:not(.on):hover{background:#dff0ee}}
 .hint{font-size:14px;color:var(--soft);max-width:72ch;padding-bottom:6px}.hint p{margin:2px 0 18px}.hint summary{width:max-content;padding:6px 0;font-weight:600;color:var(--teal);cursor:pointer}
 @media(min-width:1070px) and (pointer:fine){:root{--beat:146px}}      /* les 6 temps du 6/4 tiennent en entier */
+@media(pointer:coarse),(max-width:700px){.sub{height:44px!important;border-radius:22px!important}.sub button{border-radius:20px;font-size:17px}}
 @media(max-width:960px){.top{flex-wrap:wrap}.mine{order:1;flex:1 0 100%;margin:0}#title{order:2;flex:1 0 100%;margin:0}.lg{display:none}.sm{display:inline}}
+@media(min-width:701px) and (max-width:960px){.bar{flex-wrap:wrap;gap:8px}.go1 .act{order:0}#play{flex:1}.tempo{flex:1 0 100%}}
 @media(max-width:700px){
 :root{--name:86px;--beat:156px;--cell:calc((100vw - 32px - 86px - 14px)/8)}
 h1{font-size:22px}.top{gap:6px 8px}#title{font-size:15px}.mine{margin:0;gap:6px}.cap{flex:1 1 auto;height:36px;font-size:13.5px;gap:6px;padding:0 9px 0 4px}.cap i{width:29px;height:29px}.cap svg{width:19px;height:19px}.face{height:38px;padding:0 9px;gap:6px}.face b{font-size:14px}.staff{display:none}#sigFace{font-size:16px;line-height:15px}
-.bar{padding-block:8px 6px;gap:6px 8px}
+.bar{display:contents}.go1{display:flex;gap:6px;position:sticky;top:0;z-index:5;background:var(--paper);margin-inline:-16px;padding:8px 16px 6px}.tempo{margin-bottom:6px}
 #play{height:44px;width:auto;flex:1;font-size:17px}.act{font-size:14px;padding-inline:9px}#swing{padding-inline:6px 9px;gap:2px}#swing svg{width:19px}.tempo{order:1;flex-basis:100%;gap:8px}.tempo button{width:40px;height:40px}.tempo output{width:98px;padding-left:4px;font-size:22px;gap:4px}
-.row2{display:block}.tools{padding-bottom:6px}
+.row2{display:grid;grid-template-columns:1fr auto;gap:0 6px}.tools{padding-bottom:6px}#bars{grid-column:1/-1;order:4}.ed{gap:6px;order:0}.ed span{display:none}.ed .act{height:44px;width:40px;min-width:0;padding:0}
 fieldset{display:grid;grid-template-columns:repeat(4,1fr);width:100%;gap:6px}
 legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.tool{justify-content:center;gap:0;height:40px;padding:0 4px 0 0;font-size:13px}.tool svg{width:23px;height:23px}
+.tool{flex-direction:column;justify-content:center;gap:0;height:44px;padding:0;font-size:12.5px;line-height:15px}.tool svg{width:22px;height:22px;margin-bottom:-1px}
 #bars{padding-bottom:6px}#bars .t,#bars .act{height:40px}#tabs+#copy{font-size:14px}#bars .lab{font-size:14px}#tabs{gap:5px}#tabs .t{min-width:42px}#tabs~#dest .t{min-width:42px}#bars.ask .lab{flex:1}
 .name{font-size:13px}.name svg{display:none}.sub{height:36px;border-radius:18px}.c svg{width:25px;height:25px}
 }
@@ -119,19 +128,22 @@ legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidd
 <header><div class="in"><div class="top"><h1>DrumSGroove</h1><p id="title" hidden></p><div class="mine"><button class="cap" id="mine"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17V5.5l9-2V15"/><ellipse cx="7.4" cy="17.2" rx="2.7" ry="2.2" fill="currentColor"/><ellipse cx="16.4" cy="15.2" rx="2.7" ry="2.2" fill="currentColor"/></svg></i>Mes grooves</button><button class="cap" id="share"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V4M8 7.5L12 3.5l4 4M6.5 11.5H5v8.5h14v-8.5h-1.5"/></svg></i>Partager</button><button class="cap" id="mixer"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4v16M12 4v16M18 4v16"/><path d="M3.8 14.5h4.4M9.8 8h4.4M15.8 12h4.4" stroke-width="4"/></svg></i>Mixer</button></div><div class="pick"><span class="face"><svg class="staff" viewBox="0 0 26 20" aria-hidden="true"><path d="M1 3h24M1 6.500h24M1 10h24M1 13.500h24M1 17h24" stroke-width=".9"/><path d="M1.500 3v14M24.500 3v14" stroke-width="2"/><path id="lenBar" stroke-width="1.400"/></svg><b id="lenFace"></b><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.500-4.500"/></svg><select id="len" aria-label="Nombre de mesures"><option value="1">1 mesure</option><option value="2">2 mesures</option><option value="4">4 mesures</option></select></span><span class="face sig"><span id="sigFace" aria-hidden="true"></span><svg class="chev" viewBox="0 0 12 8" aria-hidden="true"><path d="M1.5 1.5L6 6l4.500-4.500"/></svg><select id="sig" aria-label="Signature"><option>4/4</option><option>3/4</option><option>5/4</option><option>6/4</option><option>7/4</option><option>6/8</option><option>12/8</option></select></span></div></div>
 <div class="scroll" id="sheet"><svg id="score" viewBox="0 0 760 198" role="img" aria-label="Partition du groove"></svg></div></div></header>
 <main class="in">
-<div class="bar">
+<div class="bar"><div class="go1">
 <button id="play">Écouter</button>
+<button class="act tog" id="count" aria-pressed="false" title="Une mesure de clics avant de commencer">Décompte</button><button class="act tog" id="click" aria-pressed="false" title="Un clic sur chaque temps pendant la lecture">Clic</button>
+<button class="act" id="swing" aria-label="Swing / Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 17V5.500h11V17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.600 4.600h12.800v3.200H6.600z"/><ellipse cx="5" cy="17.500" rx="3.300" ry="2.700"/><ellipse cx="16" cy="17.500" rx="3.300" ry="2.700"/></svg><span class="lg">Swing / Shuffle</span><span class="sm">Swing</span></button></div>
 <div class="tempo"><button id="less" aria-label="Ralentir"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12"/></svg></button><input id="bpm" type="range" min="40" max="220" value="88" aria-label="Tempo"><button id="more" aria-label="Accélérer"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M9 3v12"/></svg></button><output id="out" for="bpm">88<small>BPM</small></output></div>
-<button class="act" id="swing" aria-label="Swing / Shuffle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.500 17V5.500h11V17" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M6.600 4.600h12.800v3.200H6.600z"/><ellipse cx="5" cy="17.500" rx="3.300" ry="2.700"/><ellipse cx="16" cy="17.500" rx="3.300" ry="2.700"/></svg><span class="lg">Swing / Shuffle</span><span class="sm">Swing</span></button><button class="act" id="undo" disabled>Annuler</button><button class="act" id="clear" aria-label="Tout effacer"><span class="lg">Tout effacer</span><span class="sm">Effacer</span></button>
 </div>
 <div class="row2"><div class="tools">
 <fieldset id="lvl" role="radiogroup"><legend>Nuance</legend></fieldset>
 </div>
+<div class="ed"><button class="act" id="undo" aria-label="Annuler" title="Annuler" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.500 4.500L4 9l4.500 4.500M4.500 9H14a5.500 5.500 0 0 1 0 11h-4"/></svg><span>Annuler</span></button><button class="act" id="clear" aria-label="Tout effacer" title="Tout effacer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.500h16M9 6.500V4h6v2.500M6 6.500l1 13.500h10l1-13.500M10 10.500v6M14 10.500v6"/></svg><span>Tout effacer</span></button></div>
 <div id="bars" hidden><span class="lab">Mesure</span><div id="tabs" role="group" aria-label="Mesure affichée dans la grille"></div><button class="act" id="copy"></button><div id="dest" role="group" aria-label="Copier vers" hidden></div></div></div>
 <div class="scroll" id="wrap"><div id="grid"></div></div>
-<details class="hint"><summary>Aide</summary><p>Choisis une nuance, puis touche une case. Touche-la à nouveau pour l'effacer. La ride, le HH et la snare ne jouent chacun qu'un son à la fois : si tu en touches un autre au même endroit, il remplace le premier.<br>La ligne Doigté est facultative : touche une de ses cases et choisis D (droite), G (gauche), K (kick) ou H (HH pedal). Sur la partition, la droite est un rond blanc, la gauche un rond noir, le kick un carré blanc et le HH Pedal un carré noir.<br>Avec 2 ou 4 mesures, la grille montre une mesure à la fois : choisis-la avec son numéro, ou en la touchant sur la partition. « Copier » recopie toute la mesure affichée dans une autre. <br>Sons : batteries acoustiques Virtuosity Drums et Big Rusty Drums (grosse caisse), libres de droits (CC0).<br>En 4/4 et 3/4, touche un nombre au-dessus d'un temps pour choisir combien de notes il contient : 3 triolet, 4 doubles croches, 5 quintolet, 6 sextolet, 7 septolet, 8 triples croches. Les autres temps ne changent pas. En 6/8 et 12/8, le tempo est celui de la noire pointée.<br>« Swing / Shuffle » joue deux croches comme un triolet sans la note du milieu, sans changer l'écriture. L'indication s'affiche sous le tempo. En 6/8 et 12/8, le rythme est déjà ternaire.<br>« Mes grooves » garde tes grooves sur cet appareil. « Partager » crée un lien qui ouvre le groove, prêt à écouter, et permet d'exporter la partition en image ou en PDF.</p></details>
+<details class="hint"><summary>Aide</summary><p>Choisis une nuance, puis touche une case. Touche-la à nouveau pour l'effacer. La ride, le HH et la snare ne jouent chacun qu'un son à la fois : si tu en touches un autre au même endroit, il remplace le premier.<br>Touche le nom d'un instrument pour remplir sa ligne d'un coup dans la mesure affichée : noires, croches ou toutes les cases, avec la nuance choisie.<br>« Décompte » donne une mesure de clics avant de commencer (deux en 6/8). « Clic » garde le métronome pendant la lecture.<br>La ligne Doigté est facultative : touche une de ses cases et choisis D (droite), G (gauche), K (kick) ou H (HH pedal). Sur la partition, la droite est un rond blanc, la gauche un rond noir, le kick un carré blanc et le HH Pedal un carré noir.<br>Avec 2 ou 4 mesures, la grille montre une mesure à la fois : choisis-la avec son numéro, ou en la touchant sur la partition. « Copier » recopie toute la mesure affichée dans une autre. <br>Sons : batteries acoustiques Virtuosity Drums et Big Rusty Drums (grosse caisse), libres de droits (CC0).<br>En 4/4 et 3/4, touche un nombre au-dessus d'un temps pour choisir combien de notes il contient : 3 triolet, 4 doubles croches, 5 quintolet, 6 sextolet, 7 septolet, 8 triples croches. Les autres temps ne changent pas. En 6/8 et 12/8, le tempo est celui de la noire pointée.<br>« Swing / Shuffle » joue deux croches comme un triolet sans la note du milieu, sans changer l'écriture. L'indication s'affiche sous le tempo. En 6/8 et 12/8, le rythme est déjà ternaire.<br>« Mes grooves » garde tes grooves sur cet appareil, et « Nouveau groove » repart d'une grille vide. « Partager » crée un lien qui ouvre le groove, prêt à écouter, et permet d'exporter la partition en image ou en PDF.</p></details>
 </main>
 <dialog id="dMine" aria-labelledby="hMine"><div class="dh"><h2 id="hMine">Mes grooves</h2><button class="act x" data-close>Fermer</button></div>
+<button class="act" type="button" id="fresh">+ Nouveau groove</button>
 <form id="fSave"><label for="nSave">Nom du groove</label><input id="nSave" maxlength="40" autocomplete="off" placeholder="Shuffle lent"><div class="dr"><button class="go" id="save">Enregistrer</button><button class="act" type="button" id="saveNew">Enregistrer comme nouveau</button></div></form>
 <ul id="list"></ul><p class="note" id="noteMine">Tes grooves sont gardés dans ce navigateur, sur cet appareil.</p></dialog>
 <dialog id="dShare" aria-labelledby="hShare"><div class="dh"><h2 id="hShare">Partager ce groove</h2><button class="act x" data-close>Fermer</button></div>
@@ -145,6 +157,7 @@ legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidd
 <div class="dr"><button class="go" id="play2">Écouter</button><button class="act" id="flat">Revenir au mix de base</button></div>
 <p class="note">100 est le mix de base. Ton réglage vaut pour tous tes grooves et reste sur cet appareil.</p></dialog>
 <div id="toast" role="status"></div>
+<div id="fill" role="dialog" aria-label="Remplir la ligne" hidden></div>
 <div id="pop" role="dialog" aria-label="Choisir le doigté" hidden></div>
 <script>
 {
@@ -348,7 +361,7 @@ $('score').addEventListener('click',e=>{const m=e.target.dataset?.bar;if(m!==und
 // ---------- Grille ----------
 // Hauteur des lignes : la grille se tasse ou s'étire pour tenir dans l'écran, sans descendre sous ce qu'on vise bien (doigt : 32, souris : 24)
 const finger=matchMedia('(pointer:coarse),(max-width:700px)');
-function fit(){const top=$('wrap').getBoundingClientRect().top+scrollY,head=SIGS[groove.sig].n?24:59,n=LINES.length;
+function fit(){const top=$('wrap').getBoundingClientRect().top+scrollY,head=SIGS[groove.sig].n?24:finger.matches?71:59,n=LINES.length;
  document.documentElement.style.setProperty('--h',Math.max(finger.matches?32:24,Math.min(38,Math.floor((innerHeight-top-head-12)/n-2)))+'px')}
 addEventListener('resize',()=>fit());document.fonts?.ready.then(()=>fit());
 const cells={};let nums=[],built='',shown=0;
@@ -364,7 +377,7 @@ function buildGrid(){                                         // chaque temps = 
  h+='<span class="name"></span>';
  here.forEach(({b,k,n},j)=>{const t=b-b0;
   h+=`<span class="num${k?'':' b'}" ${place[j]}>${cmp?(k%2?'·':t*3+k/2+1):k?(k*2===n?'&amp;':'·'):t+1}</span>`});
- for(const{key,a,n,i}of LINES){h+=`<span class="name${i===FIN?' f':''}">${i===FIN?'':icon(i,{l:'normal',a})}${n}</span>`;
+ for(const{key,a,n,i}of LINES){h+=i===FIN?`<span class="name f">${n}</span>`:`<button class="name" data-fill="${key}" aria-haspopup="dialog" title="Remplir la ligne">${icon(i,{l:'normal',a})}${n}</button>`;
   here.forEach((_,j)=>h+=`<button data-i="${key}" data-s="${s0+j}" ${place[j]}></button>`)}
  $('grid').innerHTML=h;
  const from=list=>{const a=[];[...list].forEach((e,j)=>a[s0+j]=e);return a};                       // rangés par numéro de case dans tout le groove
@@ -381,7 +394,7 @@ function drawCell(o,s){const i=o.i,c=at(o,s),e=cells[o.key][s];
 function faces(){const n=bars();$('sigFace').innerHTML=groove.sig.split('/').map(v=>`<span>${v}</span>`).join('');        // les menus du haut, dessinés comme sur la partition
  $('lenFace').textContent=n+(n>1?' mesures':' mesure');$('lenBar').setAttribute('d',n>1?Array.from({length:n-1},(_,k)=>`M${1.5+23*(k+1)/n} 3v14`).join(''):'')}
 function draw(){
- shut();ask(false);
+ shut();unfill();ask(false);
  const old=ST,q=per,was=shown;measure();view=Math.min(view,bars()-1);
  if(built!==groove.sig+groove.div){const sig=built.slice(0,groove.sig.length)!==groove.sig;light(-1);buildGrid();retime(old,q);if(sig)$('wrap').scrollLeft=$('sheet').scrollLeft=0}
  else if(shown!==view){const l=lit;light(-1);buildGrid();light(l)}
@@ -449,6 +462,23 @@ $('grid').addEventListener('click',e=>{const t=e.target.closest('[data-n]');if(!
  if(groove.div[b]===v)return;
  reshape(groove.sig,groove.div.map((n,j)=>j===b?v:n));$('grid').querySelector(`[data-beat="${b}"][data-n="${v}"]`).focus({preventScroll:true})});
 
+// Remplir une ligne d'un coup : toucher le nom de l'instrument. Les notes des autres sons de la même famille (HH ouvert…) restent en place.
+let filled=null;
+function unfill(){if(!filled)return;document.querySelector(`[data-fill=${filled}]`)?.setAttribute('aria-expanded',false);filled=null;$('fill').hidden=true}
+$('grid').addEventListener('click',e=>{const b=e.target.closest('[data-fill]');if(!b)return;const k=b.dataset.fill;if(k===filled)return unfill();
+ shut();unfill();filled=k;b.setAttribute('aria-expanded',true);
+ const cmp=SIGS[groove.sig].n,[a,z]=span(),o=LINES.find(o=>o.key===k),any=groove[o.i.id].slice(a,z).some(c=>c&&c.a===o.a),p=$('fill'),r=b.getBoundingClientRect();
+ p.innerHTML=[['beat',cmp?'Temps':'Noires'],['half','Croches'],['all',cmp||groove.div.slice(view*per,(view+1)*per).every(n=>n===4)?'Doubles':'Toutes'],...any?[['none','Vider']]:[]].map(([v,t])=>`<button data-v="${v}"${v==='none'?' class="x"':''}>${t}</button>`).join('');
+ p.hidden=false;const y=r.top-p.offsetHeight-6;p.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-p.offsetWidth-8))+'px';p.style.top=(y<64?r.bottom+6:y)+'px';p.firstChild.focus({preventScroll:true})});
+$('fill').onclick=e=>{const v=e.target.closest('button')?.dataset.v;if(!v)return;const o=LINES.find(o=>o.key===filled),row=groove[o.i.id],cmp=SIGS[groove.sig].n;unfill();remember();
+ for(let[s,z]=span();s<z;s++){const{k,n}=ST[s],c=row[s];if(c&&c.a!==o.a)continue;
+  row[s]=v==='all'||v!=='none'&&(!k||v==='half'&&(cmp?!(k%2):n===3?k===2:k*2===n))?wanted(o):null}
+ draw();document.querySelector(`[data-fill=${o.key}]`).focus({preventScroll:true});
+ if(v!=='none'&&!playing){wake();kitReady.then(()=>{if(!playing)hit(o.i.id,wanted(o),ctx.currentTime+.005)},()=>{})}};
+addEventListener('pointerdown',e=>{if(filled&&!e.target.closest('#fill,[data-fill]'))unfill()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&filled){const k=filled;unfill();document.querySelector(`[data-fill=${k}]`).focus()}});
+for(const t of[window,$('wrap')])t.addEventListener('scroll',unfill,{passive:true});addEventListener('resize',unfill);
+
 function tools(id,list,key){
  for(const[k,n]of list){const b=document.createElement('button');b.className='tool';b.setAttribute('role','radio');b.innerHTML=icon({},{l:k,a:'plain'})+n;
   b.onclick=()=>{brush[key]=k;mark()};b.dataset.k=k;$(id).append(b)}
@@ -508,8 +538,13 @@ function hit(id,c,t){if(!buf)return;
 let swung=false;                                              // le shuffle entre et sort au début d'un temps, pour ne pas casser la pulsation
 const pos=(k,n)=>{const f=k/n;return!swung||n!==4&&n!==8?f:f<.5?f*4/3:2/3+(f-.5)*2/3};
 let playing=false,next=0,step=0,timer,marks=[];
+let play={count:false,click:false},lead=0,counts=[];           // lead = clics de décompte encore à jouer
+function tick(t,first){const n=ctx.createOscillator(),g=ctx.createGain();n.type='triangle';n.frequency.value=first?1760:1175;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(first?.55:.4,t+.001);g.gain.exponentialRampToValueAtTime(.001,t+.05);n.connect(g).connect(out);n.start(t);n.stop(t+.06);
+ const q={n,t};queue.push(q);n.onended=()=>{queue=queue.filter(v=>v!==q);g.disconnect()}}
 function plan(){while(next<ctx.currentTime+.13){
- const{k,n}=ST[step];if(!k)swung=!!groove.sw;
+ if(lead){const b=(per<3?per*2:per)-lead;tick(next,b%per===0);counts.push([next,b%per+1]);next+=60/bpm;if(!--lead)counts.push([next,0]);continue}
+ const{k,n,b}=ST[step];if(!k){swung=!!groove.sw;if(play.click)tick(next,b%per===0)}
  for(const i of[...INS].reverse()){const c=groove[i.id][step];if(c)hit(i.id,c,next)}
  marks.push([next,step]);next+=60/bpm*(pos(k+1,n)-pos(k,n));step=(step+1)%ST.length}}
 function retime(old,q){                                        // la grille change pendant la lecture : on repart à la case suivante, sans casser la pulsation (q = anciens temps par mesure)
@@ -524,20 +559,21 @@ function light(s){if(s===lit)return;
  if(s>=0&&!ST[s].k){const b=ST[s].b,end=START[b+1]??ST.length,c=cells.kick,z=$('score').clientWidth/W;   // suit la lecture, temps par temps
   if(c[s]){const o=c[span()[0]].offsetLeft;follow($('wrap'),c[s].offsetLeft-o,c[end-1].offsetLeft+c[end-1].offsetWidth-o,o)}
   follow($('sheet'),b?(BX[b]-24)*z:0,(BX[b]+BW[b]-10)*z,0)}}
-function follow(e,a,z,left){if(picked>=0&&e===$('wrap'))return;   // ne pas faire fuir la case qu'on est en train de remplir
+function follow(e,a,z,left){if((picked>=0||filled)&&e===$('wrap'))return;   // ne pas faire fuir la case qu'on est en train de remplir
                                      // a, z = début et fin du temps ; left = largeur de la colonne fixe
  if(e.scrollWidth-e.clientWidth<5)return;
  if(a<e.scrollLeft-2||z>e.scrollLeft+e.clientWidth-left+4)e.scrollTo({left:a,behavior:a<e.scrollLeft?'instant':'smooth'})}
 function frame(){if(!playing)return;const now=ctx.currentTime-(ctx.outputLatency||0);let s=lit;
  while(marks.length&&marks[0][0]<=now)s=marks.shift()[1];
+ while(counts.length&&counts[0][0]<=now)face(counts.shift()[1]||'Arrêter');
  light(s);requestAnimationFrame(frame)}
 let waiting=false;
 const face=t=>{$('play').textContent=$('play2').textContent=t};
 function start(){wake();if(buf)return go();if(waiting){waiting=false;face('Écouter');return}
  waiting=true;face('Chargement…');
  kitReady.then(()=>{if(waiting){waiting=false;go()}},()=>{waiting=false;face('Écouter');toast('Les sons n\'ont pas pu être chargés. Vérifie ta connexion, puis recharge la page.')})}
-function go(){playing=true;step=0;marks=[];next=ctx.currentTime+.08;plan();timer=setInterval(plan,25);face('Arrêter');requestAnimationFrame(frame)}
-function stop(){playing=false;clearInterval(timer);for(const q of queue)if(q.t>ctx.currentTime)q.n.stop();marks=[];light(-1);face('Écouter')}
+function go(){playing=true;step=0;marks=[];next=ctx.currentTime+.08;counts=[];lead=play.count?per<3?per*2:per:0;plan();timer=setInterval(plan,25);face('Arrêter');requestAnimationFrame(frame)}
+function stop(){playing=false;clearInterval(timer);for(const q of queue)if(q.t>ctx.currentTime)q.n.stop();marks=[];counts=[];lead=0;light(-1);face('Écouter')}
 $('play').onclick=$('play2').onclick=()=>playing?stop():start();
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stop()});
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest('button,select,dialog')){e.preventDefault();$('play').click()}});
@@ -548,7 +584,10 @@ $('undo').onclick=()=>{if(!past.length)return;const a=split(groove);const{_:was,
  if(a.length===b.length){const ch=b.map((m,j)=>j).filter(j=>!same(a[j],b[j]));if(ch.length&&!ch.includes(view))view=ch[0]}   // montre la mesure où l'annulation agit
  draw()};
 $('swing').onclick=()=>{remember();if(groove.sw)delete groove.sw;else groove.sw=true;draw()};
-$('clear').onclick=()=>{if(ROWS.some(i=>groove[i.id].some(Boolean))){remember();groove={...empty(groove.sig,groove.div),...groove.sw&&{sw:true}};draw()}};
+// Effacer détache aussi du groove enregistré : la suite ne peut pas l'écraser par mégarde. « Annuler » ramène tout.
+$('clear').onclick=()=>{if(ROWS.some(i=>groove[i.id].some(Boolean))){past.push(JSON.stringify({...groove,_:{name,id,bpm}}));if(past.length>100)past.shift();
+ if(id)toast(`« ${name} » reste dans Mes grooves : tu repars d'un nouveau groove`);
+ name='';id=null;title();groove={...empty(groove.sig,groove.div),...groove.sw&&{sw:true}};draw();keep()}};
 
 // ---------- Le groove en un code court ----------
 // Tout tient dans une suite de lettres et de chiffres : signature, mesures, tempo, nom, puis les cases, bit par bit.
@@ -608,6 +647,8 @@ function save(fresh){const l=load(KEY,[]);name=$('nSave').value.trim()||`Groove 
  Object.assign(v,{name,code:encode(groove,bpm,name),at:Date.now()});
  if(!store(KEY,l))return toast("Ce navigateur refuse l'enregistrement : garde plutôt le lien de partage");
  id=v.id;title();keepNow();$('dMine').close();toast(`« ${name} » est enregistré`)}
+$('fresh').onclick=()=>{open({groove:empty(),bpm,name:''},null);$('dMine').close();toast('Nouveau groove : la grille est vide')};
+const PLAY='drumsgroove.jeu';{const p=load(PLAY,{});for(const k of['count','click']){const b=$(k),m=()=>b.setAttribute('aria-pressed',play[k]);play[k]=!!p?.[k];m();b.onclick=()=>{play[k]=!play[k];m();store(PLAY,play)}}}
 $('mine').onclick=()=>{drawList();$('nSave').value=name;$('dMine').showModal()};
 $('fSave').onsubmit=e=>{e.preventDefault();save()};$('saveNew').onclick=()=>save(true);
 
