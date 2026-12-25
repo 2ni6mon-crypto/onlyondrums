@@ -17,7 +17,7 @@
 <style>
   :root{
     --bg:#121417; --card:#1D2027; --line:#2A2D33; --txt:#FFFFFF; --soft:#D5D8DD; --mute:#A9ADB4;
-    --or:#F2A33A; --jeu:#9D8CFF; --ess:#C9CDD3;
+    --or:#F2A33A; --jeu:#9D8CFF; --ess:#C9CDD3; --web:#3DB8B0;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -110,7 +110,9 @@
   @media (min-width:1000px){
     .duo{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-auto-flow:column}
     .duo .fam{margin:0 0 -2px}
-    .ess{grid-template-columns:1fr 1fr}
+    .ess{grid-template-columns:1fr 1fr;align-items:stretch}
+    .ess>div{display:flex;flex-direction:column}.ess .app{flex:1}
+    .choix{grid-column:1/-1}
   }
 
   /* E-book */
@@ -199,6 +201,22 @@
         <div class="qrs">
           <a class="qr" href="https://apps.apple.com/app/id6813214317"><span class="box"><img src="../img/qr-ios-metronome.png" alt="QR code: DrumSMetronome on App Store" /></span><span class="lab">APP STORE</span></a>
           <a class="qr" href="https://play.google.com/store/apps/details?id=com.drumsevolution.metronome"><span class="box"><img src="../img/qr-android-metronome.png" alt="QR code: DrumSMetronome on Google Play" /></span><span class="lab">GOOGLE PLAY</span></a>
+        </div>
+      </article>
+      </div>
+      <div>
+      <div class="fam"><span class="pill" style="background:var(--web)">ON THE WEB</span><span class="desc">In your browser, nothing to install</span></div>
+      <article class="app" style="--c:var(--web)">
+        <img class="icon" src="../img/icon-groove.png" alt="DrumSGroove icon" />
+        <div class="txt">
+          <div class="name">DrumS<span class="or">Groove</span></div>
+          <div class="tag">Build a groove, hear it, get the score (in French for now)</div>
+          <div class="stores">
+            <a class="store" href="../groove/">Open DrumSGroove</a>
+          </div>
+        </div>
+        <div class="qrs">
+          <a class="qr" href="../groove/"><span class="box"><img src="../img/qr-web-groove.png" alt="QR code: DrumSGroove" /></span><span class="lab">SCAN ME</span></a>
         </div>
       </article>
       </div>
