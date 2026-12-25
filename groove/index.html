@@ -217,7 +217,10 @@ function head(ins,c,x,y,r,stem=0){                             // stem : 1 = ham
   if(c.a==='open')s+=`<circle cx="${cx}" cy="${y}" r="${w}" fill="none" stroke="currentColor" stroke-width="${lw}"/>`}
  else{const q=r*k;cx=x+stem*(r-q);s=`<circle cx="${cx}" cy="${y}" r="${q}" fill="currentColor"/>`}
  if(c.a==='rim')s+=`<path d="M${x-r*1.6} ${y+r*1.25}L${x+r*1.6} ${y-r*1.25}" stroke="currentColor" stroke-width="${r*.24}"/>`;
- if(c.l==='ghost')s+=`<path d="M${(h?cx:x)-r*1.15} ${y-r*1.15}q${-r*.8} ${r*1.15} 0 ${r*2.3}M${(h?cx:x)+r*1.15} ${y-r*1.15}q${r*.8} ${r*1.15} 0 ${r*2.3}" stroke="currentColor" stroke-width="${r*.2}" fill="none"/>`;
+ if(c.l==='ghost'){                                          // parenthèses : le même air des deux côtés de la tête, un peu plus du côté de la hampe
+  const half=h==='flat'?r*1.05:h?r*k*SHAPE[h][0]:r*k,air=e=>r*(stem===e?.8:.62);let a=cx-half-air(-1),b=cx+half+air(1);
+  if(!stem){a=x-r*1.15;b=x+r*1.15}else if(c.a==='rim'){a=Math.min(a,x-r*1.8);b=Math.max(b,x+r*1.8)}
+  s+=`<path d="M${a} ${y-r*1.15}q${-r*.8} ${r*1.15} 0 ${r*2.3}M${b} ${y-r*1.15}q${r*.8} ${r*1.15} 0 ${r*2.3}" stroke="currentColor" stroke-width="${r*.2}" fill="none"/>`}
  return s}
 const chevron=(x,y,w)=>`<path d="M${x-w} ${y-w*.6}L${x+w} ${y}L${x-w} ${y+w*.6}" stroke="currentColor" stroke-width="${w*.3}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
 function icon(ins,c){const up=c.l==='accent';
@@ -242,7 +245,7 @@ function chord(s,d){
   shifted=last!==null&&(i.p===last||i.p-last===1)&&!shifted;last=i.p;     // notes voisines ou au même étage : la seconde passe de l'autre côté de la hampe
   const hx=x+(shifted?R*2:0);if(shifted)wide=R*2;
   o+=head(i,c,hx,y,R,shifted?-1:1)}
- if(d===1.5||d===3||d===6)for(const i of hit)o+=dot(x+R+(groove[i.id][s].l==='ghost'?12:7)+wide,yOf(i.p)-(i.p%2?0:S/2));
+ if(d===1.5||d===3||d===6)for(const i of hit)o+=dot(x+R+(groove[i.id][s].l==='ghost'?16:7)+wide,yOf(i.p)-(i.p%2?0:S/2));
  o+=`<path d="M${x+R} ${yOf(hit[0].p)}V${BEAM}" stroke="currentColor" stroke-width="1.5"/>`;
  if(hit.some(i=>groove[i.id][s].l==='accent'))o+=chevron(x+R,BEAM-10,6);
  return o}
