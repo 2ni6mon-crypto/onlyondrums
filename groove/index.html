@@ -165,7 +165,8 @@ const badge=k=>`<svg viewBox="0 0 30 30" aria-hidden="true">${sign(k,15,15,12.5,
 const LVL=[['normal','Normal'],['accent','Accent'],['soft','Faible'],['ghost','Ghost']];
 // Lignes de la grille : un son = une ligne. La ride, le HH et la snare en ont plusieurs, mais ne jouent qu'un son à la fois par case.
 const WAYS={ride:[['ride','plain','Ride'],['bell','bell','Cloche ride']],hat:[['hat','plain','HH fermé'],['open','open','HH ouvert']],snare:[['snare','plain','Snare'],['rim','rim','Rimshot'],['cross','cross','Cross-stick']]};
-const LINES=ROWS.flatMap(i=>(WAYS[i.id]||[[i.id,'plain',i.n]]).map(([key,a,n])=>({key,a,n,i})));
+// Ordre à l'écran : cymbales, toms, puis le cœur du groove (HH, snare, kick). L'ordre d'INS, lui, sert aux liens : ne pas le changer.
+const LINES=['crash','crash2','ride','cow','tom1','tom2','floor','hat','snare','kick','foot','hands'].map(k=>ROWS.find(i=>i.id===k)).flatMap(i=>(WAYS[i.id]||[[i.id,'plain',i.n]]).map(([key,a,n])=>({key,a,n,i})));
 const GAIN={accent:1,normal:.62,soft:.34,ghost:.14};
 const label=(list,k)=>list.find(a=>a[0]===k)[1].toLowerCase();
 
