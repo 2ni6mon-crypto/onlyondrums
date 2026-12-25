@@ -58,6 +58,7 @@ legend{float:left;font-weight:600;padding:0;margin-right:8px}
 #bars .t{height:38px;min-width:44px;border:2px solid transparent;border-radius:12px;background:#fff;font-weight:700;font-size:17px;padding:0 10px}
 #tabs .t[aria-pressed=true]{background:var(--teal);color:#fff}#tabs .t.play{box-shadow:0 0 0 3px #e9ad1c}#dest .t{border-color:var(--teal)}
 #sheet [data-bar]{cursor:pointer}
+.paper{border-top:1px solid var(--line);margin-top:14px;padding-top:12px}.paper .dr{margin-top:8px}
 .mine{display:flex;gap:8px;margin-left:auto;margin-right:8px}
 h1{flex:none}#title{margin:0 0 0 10px;flex:1 1 0;font-weight:700;font-size:17px;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 dialog{border:0;border-radius:20px;padding:20px;width:min(480px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--paper);color:var(--ink);box-shadow:0 12px 50px #0a090850}dialog::backdrop{background:#0a090880}
@@ -128,7 +129,7 @@ legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidd
 </div>
 <div id="bars" hidden><span class="lab">Mesure</span><div id="tabs" role="group" aria-label="Mesure affichée dans la grille"></div><button class="act" id="copy"></button><div id="dest" role="group" aria-label="Copier vers" hidden></div></div></div>
 <div class="scroll" id="wrap"><div id="grid"></div></div>
-<details class="hint"><summary>Aide</summary><p>Choisis une nuance, puis touche une case. Touche-la à nouveau pour l'effacer. La ride, le HH et la snare ne jouent chacun qu'un son à la fois : si tu en touches un autre au même endroit, il remplace le premier.<br>La ligne Doigté est facultative : touche une de ses cases et choisis D (droite), G (gauche), K (kick) ou H (HH pedal). Sur la partition, la droite est un rond blanc, la gauche un rond noir, le kick un carré blanc et le HH Pedal un carré noir.<br>Avec 2 ou 4 mesures, la grille montre une mesure à la fois : choisis-la avec son numéro, ou en la touchant sur la partition. « Copier » recopie toute la mesure affichée dans une autre. <br>Sons : batteries acoustiques Virtuosity Drums et Big Rusty Drums (grosse caisse), libres de droits (CC0).<br>En 4/4 et 3/4, touche un nombre au-dessus d'un temps pour choisir combien de notes il contient : 3 triolet, 4 doubles croches, 5 quintolet, 6 sextolet, 7 septolet, 8 triples croches. Les autres temps ne changent pas. En 6/8 et 12/8, le tempo est celui de la noire pointée.<br>« Swing / Shuffle » joue deux croches comme un triolet sans la note du milieu, sans changer l'écriture. L'indication s'affiche sous le tempo. En 6/8 et 12/8, le rythme est déjà ternaire.<br>« Mes grooves » garde tes grooves sur cet appareil. « Partager » crée un lien qui ouvre le groove, prêt à écouter.</p></details>
+<details class="hint"><summary>Aide</summary><p>Choisis une nuance, puis touche une case. Touche-la à nouveau pour l'effacer. La ride, le HH et la snare ne jouent chacun qu'un son à la fois : si tu en touches un autre au même endroit, il remplace le premier.<br>La ligne Doigté est facultative : touche une de ses cases et choisis D (droite), G (gauche), K (kick) ou H (HH pedal). Sur la partition, la droite est un rond blanc, la gauche un rond noir, le kick un carré blanc et le HH Pedal un carré noir.<br>Avec 2 ou 4 mesures, la grille montre une mesure à la fois : choisis-la avec son numéro, ou en la touchant sur la partition. « Copier » recopie toute la mesure affichée dans une autre. <br>Sons : batteries acoustiques Virtuosity Drums et Big Rusty Drums (grosse caisse), libres de droits (CC0).<br>En 4/4 et 3/4, touche un nombre au-dessus d'un temps pour choisir combien de notes il contient : 3 triolet, 4 doubles croches, 5 quintolet, 6 sextolet, 7 septolet, 8 triples croches. Les autres temps ne changent pas. En 6/8 et 12/8, le tempo est celui de la noire pointée.<br>« Swing / Shuffle » joue deux croches comme un triolet sans la note du milieu, sans changer l'écriture. L'indication s'affiche sous le tempo. En 6/8 et 12/8, le rythme est déjà ternaire.<br>« Mes grooves » garde tes grooves sur cet appareil. « Partager » crée un lien qui ouvre le groove, prêt à écouter, et permet d'exporter la partition en image ou en PDF.</p></details>
 </main>
 <dialog id="dMine" aria-labelledby="hMine"><div class="dh"><h2 id="hMine">Mes grooves</h2><button class="act x" data-close>Fermer</button></div>
 <form id="fSave"><label for="nSave">Nom du groove</label><input id="nSave" maxlength="40" autocomplete="off" placeholder="Shuffle lent"><div class="dr"><button class="go" id="save">Enregistrer</button><button class="act" type="button" id="saveNew">Enregistrer comme nouveau</button></div></form>
@@ -137,7 +138,8 @@ legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidd
 <label for="nShare">Titre (facultatif)</label><input id="nShare" maxlength="40" autocomplete="off" placeholder="Shuffle lent">
 <label for="link">Lien du groove</label><input id="link" readonly>
 <div class="dr"><button class="go" id="copyLink">Copier le lien</button><button class="act" id="send" hidden>Envoyer…</button></div>
-<p class="note">Le lien contient tout le groove : notes, doigté, tempo et titre. Si tu le modifies ensuite, partage un nouveau lien.</p></dialog>
+<p class="note">Le lien contient tout le groove : notes, doigté, tempo et titre. Si tu le modifies ensuite, partage un nouveau lien.</p>
+<div class="paper"><b>Partition à imprimer ou à envoyer</b><div class="dr"><button class="act" id="xImage">Image</button><button class="act" id="xPdf">PDF</button></div></div></dialog>
 <dialog id="dMix" aria-labelledby="hMix"><div class="dh"><h2 id="hMix">Mixer la batterie</h2><button class="act x" data-close>Fermer</button></div>
 <div id="faders"></div>
 <div class="dr"><button class="go" id="play2">Écouter</button><button class="act" id="flat">Revenir au mix de base</button></div>
@@ -230,6 +232,7 @@ function icon(ins,c){const up=c.l==='accent';
 const S=14,R=8.5,TOP=92,LOW=TOP+4*S,X0=118,BEAM=33;let W=760,BX=[],BW=[],BL=[];   // début, largeur et ligne de chaque temps
 const H=184,big=matchMedia('(min-width:1000px)');            // sur grand écran, 2 mesures par ligne (1 seule en 5/4, 6/4 et 7/4) ; sinon une seule ligne à faire défiler
 big.onchange=()=>drawScore();
+let feuille=null;const large=()=>feuille||big.matches;            // feuille : dessin pour l'export, sans toucher à l'écran
 const cursor=s=>{const c=$('cur');if(c){c.setAttribute('x',s<0?-99:xOf(s)-14);c.setAttribute('y',3+(s<0?0:BL[ST[s].b]*H))}};
 const yOf=p=>LOW-p*S/2,xOf=s=>BX[ST[s].b]+ST[s].k*BW[ST[s].b]/ST[s].n;
 const rest8=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor"/><path d="M${x-r*.8} ${y+r*.55}L${x+r*.35} ${y+r*2.4}" stroke="currentColor" stroke-width="1.5"/>`;
@@ -308,11 +311,11 @@ function beat(b){
 const shuffle=()=>{const n=(x,f)=>`<ellipse cx="${x}" cy="81" rx="4" ry="3.300"/><path d="M${x+3.4} 81V64" stroke="currentColor" stroke-width="1.300"/>`+(f?`<path d="M${x+2.8} 64h1.300q.6 4 4 6.500q3 3 .8 8q0 -5 -5 -7z"/>`:'');
  return `<g id="swung" transform="translate(4 2)">${n(29)}${n(42)}<rect x="31.800" y="62.500" width="14.300" height="3.500"/><path d="M53 74.500h7M53 78h7" stroke="currentColor" stroke-width="1.300"/>${n(70)}${n(87,1)}<path d="M69 62.500v-3.500h7.500M85.500 59H94v3.500" stroke="currentColor" stroke-width="1.100" fill="none"/><text x="81" y="62.500" font-family="DenCOACH,system-ui" font-size="10" text-anchor="middle">3</text></g>`};
 function drawScore(){
- const [up,down]=groove.sig.split('/'),want=groove.div.map(n=>SIGS[groove.sig].n?218:{5:178,6:200,7:228,8:256}[n]||158),N=bars(),many=N>1,row=many&&big.matches?per>4?1:2:N,GAP=24;
+ const [up,down]=groove.sig.split('/'),want=groove.div.map(n=>SIGS[groove.sig].n?218:{5:178,6:200,7:228,8:256}[n]||158),N=bars(),many=N>1,row=many&&large()?per>4||feuille&&want.reduce((x,n)=>x+n,0)/N>850?1:2:N,GAP=24;
  const total=(a,z)=>want.slice(a*per,z*per).reduce((x,n)=>x+n,0),lines=[];
  for(let m=0;m<N;m+=row)lines.push({a:m,z:m+row,x:m?62:X0});
  for(const l of lines){l.fix=l.x+10+GAP*(l.z-l.a-1);l.min=0;for(let m=l.a;m<l.z;m++)l.min+=Math.max(632,total(m,m+1))}
- W=Math.max(big.matches?1290:0,...lines.map(l=>l.fix+l.min));BW=[];BX=[];BL=[];                                       // les temps chargés prennent plus de place
+ W=Math.max(large()?1290:0,...lines.map(l=>l.fix+l.min));BW=[];BX=[];BL=[];                                       // les temps chargés prennent plus de place
  $('score').setAttribute('viewBox',`0 0 ${W} ${H*lines.length}`);$('score').style.minWidth=W*(many&&big.matches?.7:.79)+'px';
  const low=groove.foot.some(Boolean)?174:164;                  // doigtés : au plus près des notes, un peu plus bas si le HH Pedal est joué
  let under='',o='',over='';
@@ -337,6 +340,7 @@ function drawScore(){
  <g id="pulse" transform="translate(-16 -33) scale(1.45)"><circle cx="25" cy="52" r="4.6"/><path d="M29.6 52V32" stroke="currentColor" stroke-width="1.3"/>${down==='8'?'<circle cx="35" cy="52" r="1.7"/>':''}<text id="bt" x="41" y="55" font-family="DenCOACH,system-ui" font-size="14">= ${bpm}</text></g>`+(groove.sw?shuffle():'');
   if(q===lines.length-1)staff+=`<path d="M${W-15} ${TOP}V${LOW}" stroke="currentColor" stroke-width="1.5"/><rect x="${W-12}" y="${TOP}" width="4.5" height="${S*4}"/>`;
   o+=`<g transform="translate(0 ${q*H})" fill="#0a0908" color="#0a0908">${staff}${g}</g>`});
+ if(feuille){feuille={svg:o,w:W,h:H*lines.length};return}
  keep();$('score').innerHTML=under+'<rect id="cur" height="178" rx="8" width="32" x="-99" y="3" fill="#ffe08a"/>'+o+over;cursor(lit);fit()}
 $('score').addEventListener('click',e=>{const m=e.target.dataset?.bar;if(m!==undefined)show(+m)});
 
@@ -547,7 +551,7 @@ $('clear').onclick=()=>{if(ROWS.some(i=>groove[i.id].some(Boolean))){remember();
 
 // ---------- Le groove en un code court ----------
 // Tout tient dans une suite de lettres et de chiffres : signature, mesures, tempo, nom, puis les cases, bit par bit.
-// Le même code sert au lien et à la sauvegarde. « g1 » est la version d'origine, « g2 » la même avec Crash 2, « g3 » avec cloche de ride et cowbell, « g4 » en 5/4, 6/4 ou 7/4, « g5 » en shuffle : les anciens liens restent lisibles.
+// Le même code sert au lien et à la sauvegarde. « g1 » est la version d'origine, « g2 » la même avec Crash 2, « g3 » avec cloche de ride et cowbell, « g4 » en 5/4, 6/4 ou 7/4, « g5 » en swing (« g6 », shuffle de doubles essayé puis retiré, s'ouvre en binaire) : les anciens liens restent lisibles.
 const ABC='0123456789abcdefghijklmnopqrstuv',LENS=[1,2,4],SIGN=Object.keys(SIGS),ARTS={ride:['plain','bell'],hat:['plain','open'],snare:['plain','cross','rim']};
 const rowsOf=v=>ROWS.filter(i=>(v>2||i.id!=='cow')&&(v>1||i.id!=='crash2')),artsOf=(v,id)=>id!=='ride'||v>2?ARTS[id]:null;
 const seal=t=>{let h=7;for(const c of t)h=(h*33+c.charCodeAt(0))%1048573;return[0,5,10,15].map(k=>ABC[h>>k&31]).join('')};
@@ -564,7 +568,7 @@ function encode(g,bpm,name){
  let t='';for(let k=0;k<bits.length;k+=5)t+=ABC[parseInt(bits.slice(k,k+5).padEnd(5,'0'),2)];
  return`g${ver}-`+t+seal(t)}
 function decode(code){try{
- const[,ver,t,h]=/^#?g([1-5])-([0-9a-v]+)([0-9a-v]{4})[^0-9a-v]*$/.exec(code.trim().toLowerCase());if(seal(t)!==h)return null;       // lien abîmé ou coupé
+ const[,ver,t,h]=/^#?g([1-6])-([0-9a-v]+)([0-9a-v]{4})[^0-9a-v]*$/.exec(code.trim().toLowerCase());if(seal(t)!==h)return null;       // lien abîmé ou coupé
  const bits=[...t].map(c=>ABC.indexOf(c).toString(2).padStart(5,'0')).join('');let p=0;
  const get=n=>{if(p+n>bits.length)throw 0;p+=n;return parseInt(bits.slice(p-n,p),2)},ok=v=>{if(v===undefined)throw 0;return v};
  const sig=ok(SIGN[get(+ver>3?3:2)]),N=ok(LENS[get(2)]),bpm=get(8),name=new TextDecoder().decode(Uint8Array.from({length:get(6)},()=>get(8))),{b,n}=SIGS[sig],l=[];
@@ -627,6 +631,44 @@ $('link').onfocus=e=>e.target.select();
 $('copyLink').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').focus();$('link').select();ok=document.execCommand('copy')}
  if(ok)$('dShare').close();toast(ok?'Lien copié':'Copie refusée : le lien est sélectionné, copie-le à la main')};
 $('send').onclick=()=>navigator.share({title:name||'DrumSGroove',url:$('link').value}).catch(()=>{});
+
+// ---------- Export de la partition ----------
+// La feuille est un dessin de 595 de large (une page A4 en points) : agrandie en image, ou posée dans un PDF d'une page.
+const b64=async f=>{const q=await fetch(f);if(!q.ok)throw 0;const b=await q.blob();return new Promise((ok,no)=>{const l=new FileReader();l.onload=()=>ok(l.result.slice(l.result.indexOf(',')+1));l.onerror=no;l.readAsDataURL(b)})};
+const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+async function page(f,titre,a4){
+ const[font,sigh]=await Promise.all([b64('dencoach.ttf'),b64('soupir.png')]),m=a4?34:24,y0=a4?44:20,w=595-2*m,h=w*f.h/f.w,y=y0+(titre?36:0),A=a4?842:Math.ceil(y+h+26),k=a4?4:2400/595;
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="${595*k}" height="${A*k}" viewBox="0 0 595 ${A}"><style>@font-face{font-family:DenCOACH;src:url(data:font/ttf;base64,${font})}</style><rect width="595" height="${A}" fill="#fff"/>`
+  +(titre?`<text x="297.5" y="${y0+21}" font-family="system-ui,-apple-system,Helvetica,Arial,sans-serif" font-weight="700" font-size="${Math.min(22,w/([...titre].length*.64))}" text-anchor="middle" fill="#0a0908">${esc(titre)}</text>`:'')
+  +`<svg x="${m}" y="${y}" width="${w}" height="${h}" viewBox="0 0 ${f.w} ${f.h}">${f.svg.replaceAll('href="soupir.png"',`href="data:image/png;base64,${sigh}"`)}</svg>`
+  +`<text x="${595-m}" y="${a4?812:A-12}" font-family="system-ui,-apple-system,Helvetica,Arial,sans-serif" font-size="9" text-anchor="end" fill="#5f5b52">DrumSGroove · onlyondrums.fr/groove</text></svg>`;
+ const i=new Image(),c=document.createElement('canvas'),g=c.getContext('2d');i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await i.decode();
+ c.width=Math.round(595*k);c.height=Math.round(A*k);
+ g.drawImage(i,0,0,c.width,c.height);await new Promise(r=>setTimeout(r,200));g.drawImage(i,0,0,c.width,c.height);   // Safari : la police et les soupirs n'arrivent parfois qu'au second dessin
+ return c}
+const shot=(c,type)=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),type,.95));
+async function pdf(c){                                            // PDF minimal : une page A4 qui contient l'image
+ const jpg=new Uint8Array(await(await shot(c,'image/jpeg')).arrayBuffer()),t=new TextEncoder(),out=[],at=[];let n=0;
+ const add=x=>{const b=typeof x==='string'?t.encode(x):x;out.push(b);n+=b.length},obj=(x,data)=>{at.push(n);add(`${at.length} 0 obj\n${x}\n`);if(data){add('stream\n');add(data);add('\nendstream\n')}add('endobj\n')};
+ const draw='q 595 0 0 842 0 0 cm /P Do Q';
+ add('%PDF-1.4\n');obj('<</Type/Catalog/Pages 2 0 R>>');obj('<</Type/Pages/Kids[3 0 R]/Count 1>>');
+ obj('<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Resources<</XObject<</P 4 0 R>>>>/Contents 5 0 R>>');
+ obj(`<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>`,jpg);obj(`<</Length ${draw.length}>>`,draw);
+ const x=n;add(`xref\n0 6\n0000000000 65535 f \n${at.map(v=>String(v).padStart(10,'0')+' 00000 n \n').join('')}trailer\n<</Size 6/Root 1 0 R>>\nstartxref\n${x}\n%%EOF`);
+ return new Blob(out,{type:'application/pdf'})}
+async function deliver(blob,nom){                                 // sur téléphone, le menu de partage ; sinon, un téléchargement
+ const file=new File([blob],nom,{type:blob.type});
+ if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]}))try{return await navigator.share({files:[file]})}catch(e){if(e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=nom;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast(`« ${nom} » est téléchargé`)}
+async function exporter(format){
+ feuille={};let f;try{drawScore();f=feuille}finally{feuille=null;drawScore()}
+ const b=[$('xImage'),$('xPdf')];for(const e of b)e.disabled=true;
+ try{const a4=format==='pdf',c=await page(f,name,a4),nom=name.replace(/[/\\:?*"<>|\x00-\x1f]/g,'-').replace(/^[. ]+|[. ]+$/g,'')||'Partition DrumSGroove';
+  await deliver(a4?await pdf(c):await shot(c,'image/png'),nom+(a4?'.pdf':'.png'))}
+ catch{toast("La partition n'a pas pu être créée : réessaie")}
+ for(const e of b)e.disabled=false}
+document.querySelector('.paper').hidden=HOME.includes('claude.ai');                                          // la page d'essai n'a pas le droit de télécharger
+$('xImage').onclick=()=>exporter('image');$('xPdf').onclick=()=>exporter('pdf');
 for(const d of document.querySelectorAll('dialog')){d.querySelector('[data-close]').onclick=()=>d.close();d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 function fromLink(){if(!/^#g\d-/.test(location.hash))return;const d=decode(location.hash);
  try{history.replaceState(null,'',location.pathname+location.search)}catch{}                      // le lien est lu : la suite du travail ne lui appartient plus
